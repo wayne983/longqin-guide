@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社區公布欄｜浪琴華廈</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8fa;color:#203d4a;font:1rem/1.65 system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1.2rem}
+a{color:#15526c}
+header{margin:1rem 0;padding:clamp(1.2rem,5vw,2.6rem);background:#d8edf1;border-radius:1.25rem}
+h1,h2,p{margin:.35rem 0}
+h1{font-size:clamp(2rem,7vw,3rem)}
+nav,.filters{display:flex;flex-wrap:wrap;gap:.55rem}
+nav a,button{padding:.45rem .85rem;border-radius:2rem;background:#fff;border:1px solid #a6c4ce;font:inherit;color:#194e61}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:#194e61;color:#fff}
+.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem;align-items:start}
+article{background:#fff;border:1px solid #d3e3ea;border-radius:1rem;overflow:hidden}
+article div{padding:1rem}
+figure{margin:0}
+figure img{display:block;width:100%;height:15rem;object-fit:cover}
+figcaption{padding:.35rem 1rem;color:#385967}
+time,.category{color:#385967}
+[hidden]{display:none!important}
+.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0 1rem 1rem}
+.photo-gallery img{height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:.5rem}
+.photo-gallery figcaption{padding:.2rem 0;font-size:.875rem}
+.photo-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:38rem}
+.photo-pair-title{margin:.3rem 1rem}
+.album-title{padding:0;border:0;background:transparent;border-radius:0;text-align:left;color:inherit;text-decoration:underline;text-underline-offset:.16em}
+.album-preview img{aspect-ratio:4/3}
+.album-link{margin:0 1rem 1rem}
+#album{width:min(64rem,96vw);max-height:92dvh;padding:0;border:1px solid #a6c4ce;border-radius:1rem;color:inherit;background:#fff}
+#album::backdrop{background:#162b38a6}
+.album-toolbar{position:sticky;top:0;padding:1rem;background:#f2f8fa;border-bottom:1px solid #d3e3ea}
+.album-toolbar h2{margin-bottom:0}
+.album-photos{padding:1rem}
+.album-photos .photo-gallery{grid-template-columns:1fr;padding:0}
+.album-photos .photo-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.album-photos .photo-pair-title{margin:1rem 0 .35rem}
+.album-photos img{width:100%;height:auto;max-height:75dvh;aspect-ratio:auto;object-fit:contain;background:#f2f8fa}
+.album-photos figure{margin-bottom:1rem}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="cute-theme">/* ===== 浪琴華廈 可愛風主題（疊在原本樣式之後）===== */
+:root{
+  --ink:#3d3848;--muted:#5c5668;--paper:#fff8f1;--white:#fff;
+  --blue:#3a6fb0;--teal:#2f8a5c;--gold:#e9b44c;--line:#f1e4d6;--soft:#fff3ea;
+  --pink:#ffe9df;--green:#e3f4ea;
+  --peach:#ffe3d3;--peach-d:#d9623d;--mint:#dff3e8;--butter:#fff2c9;--lilac:#ece5fb;--sky:#e0eefc;
+  --shadow:0 6px 0 var(--line);
+}
+html{scroll-padding-top:70px}
+body{
+  background:var(--paper)!important;color:var(--ink)!important;
+  font-family:"Huninn",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif!important;
+  background-image:radial-gradient(#f6e6d6 1.2px,transparent 1.2px)!important;background-size:22px 22px!important;
+}
+a{color:#2f5f9e}
+.cute-top{position:sticky;top:0;z-index:50;background:rgba(255,248,241,.94);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.cute-top-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.cute-brand{font-weight:700;white-space:nowrap;font-size:15px;text-decoration:none;color:var(--ink)!important}
+.cute-nav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cute-nav::-webkit-scrollbar{display:none}
+.cute-nav a{flex:0 0 auto!important;white-space:nowrap;text-decoration:none;font-size:14px!important;font-weight:400!important;
+  padding:6px 12px!important;border-radius:999px!important;background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.cute-nav a[aria-current="page"]{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.hero,.res-hero,body>main>header{
+  background:linear-gradient(135deg,#ffe3d3 0%,#fff2c9 55%,#dff3e8 100%)!important;
+  color:var(--ink)!important;border:4px solid #fff;box-shadow:0 8px 24px rgba(160,110,70,.13)!important;border-radius:26px!important;
+}
+.hero:after{border-color:rgba(255,255,255,.7)!important;box-shadow:0 0 0 28px rgba(255,255,255,.25),0 0 0 58px rgba(255,255,255,.15)!important}
+.hero h1,.res-hero h1,body>main>header h1{color:var(--ink)!important}
+.hero p,.res-hero p,body>main>header p{color:var(--muted)!important}
+.kicker,.res-kicker{display:inline-block;opacity:1!important;color:var(--peach-d)!important;background:#fff;padding:2px 14px;border-radius:999px}
+.draft,.res-badge,.hero-note span{background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.hero .slogan{color:var(--peach-d)!important}
+.btn{border-radius:999px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important;box-shadow:0 3px 0 var(--line)}
+.btn.secondary{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.btn.light{background:var(--soft)!important}
+.section h2,.section-head h2{color:var(--ink)}
+.section-head p,.intro,.small,.tiny,.foot,footer{color:var(--muted)!important}
+.role,.guide-card,.app-card,.panel,.mini,.card,.detail,.doc-row,.progress-row,.privacy-box,.placeholders div,body>main article{
+  border:2px solid var(--line)!important;border-radius:22px!important;box-shadow:0 4px 0 var(--line)!important;background:#fff!important;
+}
+.role p,.guide-card p,.guide-card li,.app-card p,.panel ul,.mini span,.card p,.detail>p,.step p,.howto span,.scenario span,.doc-row p,.progress-row p{color:var(--muted)!important}
+.role .icon,.guide-card .icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--peach)!important}
+.guide-card:nth-child(4n+2) .icon,.role:nth-child(2) .icon{background:var(--butter)!important}
+.guide-card:nth-child(4n+3) .icon,.role:nth-child(3) .icon{background:var(--mint)!important}
+.guide-card:nth-child(4n+4) .icon,.role:nth-child(4) .icon{background:var(--lilac)!important}
+.step,.howto div,.authority div,.pill,.process span,.quick-nav b{background:var(--soft)!important;border-color:var(--line)!important;border-radius:16px}
+.step small{color:var(--peach-d)!important}
+.quick-nav a{border:2px solid var(--line)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--line)!important}
+.tab{border-radius:999px!important;border:1.5px solid var(--line)!important}
+.tab.active{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.scenario{border:2px solid var(--line)!important;border-radius:18px!important}
+.scenario:hover,.scenario.active{border-color:#f0b9a0!important;background:#fff6f0!important}
+.notice,.important,.callout{border-left:0!important;border-radius:20px!important;background:var(--butter)!important;color:var(--ink)!important}
+.callout.privacy{background:var(--mint)!important}
+.callout strong{color:var(--ink)!important}
+.eyebrow,.badge,.status{border-radius:999px!important}
+.map-cta{background:var(--ink)!important;box-shadow:0 3px 0 #bfb3a6!important}
+body>main .filters button{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+body>main .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+body>main article figure img{border-radius:0}
+body>main time,body>main .category{color:var(--muted)}
+#album{border-radius:22px!important;border:2px solid var(--line)!important}
+.album-toolbar{background:var(--paper)!important}
+@media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html" aria-current="page">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main>
+
+<header><p>浪琴華廈</p><h1>社區公布欄</h1><p>查看社區活動、設備保養與日常維護的紀錄和照片。</p></header>
+<div class="filters" role="group" aria-label="篩選紀錄">
+<button type="button" aria-pressed="true" data-filter="all">全部</button>
+<button type="button" aria-pressed="false" data-filter="repair">維修改善</button>
+<button type="button" aria-pressed="false" data-filter="cleaning">環境清潔</button>
+<button type="button" aria-pressed="false" data-filter="kindness">好人好事</button>
+<button type="button" aria-pressed="false" data-filter="elevator">電梯保養</button>
+<button type="button" aria-pressed="false" data-filter="festival">中元普渡</button>
+<button type="button" aria-pressed="false" data-filter="tank">洗水塔</button>
+<button type="button" aria-pressed="false" data-filter="cleanout">抽水肥</button>
+</div>
+<div class="records">
+<article data-category="kindness" id="thanks-qiuxiang">
+<div><span class="category">好人好事</span> · <time datetime="2026-12-05">115年12月5日</time><h2>謝謝秋香委員</h2><p>感謝秋香委員在水肥清運當天協助留意作業進度，完工後也幫忙清潔及消毒。</p></div>
+<section class="photo-gallery" aria-label="感謝秋香委員圖卡">
+<figure><a href="board-photos/1151205-thanks-qiuxiang.webp"><img src="board-photos/1151205-thanks-qiuxiang.webp" alt="浪琴華廈管理委員會敬謝秋香委員的感謝圖卡" loading="lazy"></a><figcaption>感謝圖卡</figcaption></figure>
+</section>
+</article>
+<article data-category="cleanout">
+<figure><a href="board-photos/1151205-cleanout.webp"><img src="board-photos/1151205-cleanout.webp" alt="水肥清運作業使用的抽取管線"></a><figcaption>清運作業現場，點照片可放大。</figcaption></figure>
+<div><span class="category">抽水肥</span> · <time datetime="2026-12-05">115年12月5日</time><h2>水肥清運與現場善後</h2><p>清運車到場作業，志工協助留意進度，完工後協助清理與消毒。</p></div>
+</article>
+<article data-category="tank">
+<div><span class="category">洗水塔</span> · <time datetime="2026-11-17">115年11月17日</time><h2>全社區水塔清洗公告</h2><p>原公告安排當日 09:00–17:00 停水清洗。完工照片待補。</p></div>
+</article>
+<article data-category="repair">
+<div id="fire-door"><span class="category">維修改善</span><h2>防火門改善</h2><p>記錄門扇進場、現場安裝與裝妥後的情況。請隨手關門並保持通道暢通。點照片可放大。</p></div>
+<section class="photo-gallery" aria-label="防火門改善照片">
+<figure><a href="board-photos/fire-door-337.webp"><img src="board-photos/fire-door-337.webp" alt="施工區域內待安裝的防火門門扇" loading="lazy"></a><figcaption>門扇進場</figcaption></figure>
+<figure><a href="board-photos/fire-door-356.webp"><img src="board-photos/fire-door-356.webp" alt="施工人員安裝防火門" loading="lazy"></a><figcaption>現場安裝</figcaption></figure>
+<figure><a href="board-photos/fire-door-373.webp"><img src="board-photos/fire-door-373.webp" alt="防火門裝妥後的關閉狀態" loading="lazy"></a><figcaption>裝妥後</figcaption></figure>
+</section>
+</article>
+<article data-category="cleaning" id="common-cleaning">
+<div><span class="category">環境清潔</span> · <time datetime="2026-01-22">115年1月22日</time><h2>公設清潔與中庭打掃</h2><p>清掃中庭與兩處樓梯，並整理公共窗戶、窗軌及電梯按鍵。點照片可放大。</p></div>
+<section class="photo-gallery" aria-label="公設與中庭清潔照片">
+<figure><a href="board-photos/1150122-common-2.webp"><img src="board-photos/1150122-common-2.webp" alt="中庭地面" loading="lazy"></a><figcaption>中庭地面</figcaption></figure>
+<figure><a href="board-photos/1150122-common-1.webp"><img src="board-photos/1150122-common-1.webp" alt="電梯按鍵清潔" loading="lazy"></a><figcaption>電梯按鍵清潔</figcaption></figure>
+<figure><a href="board-photos/1150122-common-4.webp"><img src="board-photos/1150122-common-4.webp" alt="樓梯踏面" loading="lazy"></a><figcaption>樓梯踏面</figcaption></figure>
+<figure><a href="board-photos/1150122-common-14.webp"><img src="board-photos/1150122-common-14.webp" alt="窗軌積塵" loading="lazy"></a><figcaption>窗軌積塵</figcaption></figure>
+<figure><a href="board-photos/1150122-common-12.webp"><img src="board-photos/1150122-common-12.webp" alt="刷除窗軌灰塵" loading="lazy"></a><figcaption>刷除窗軌灰塵</figcaption></figure>
+<figure><a href="board-photos/1150122-common-13.webp"><img src="board-photos/1150122-common-13.webp" alt="窗軌清理後" loading="lazy"></a><figcaption>窗軌清理後</figcaption></figure>
+</section>
+</article>
+<article data-category="cleaning" id="basement-cleaning">
+<div><span class="category">環境清潔</span> · <time datetime="2026-01-22">115年1月22日</time><h2>地下室清掃與蜘蛛網清除</h2><p>本次整理地下室地面，並清除天花板、燈具周邊與牆角的蜘蛛網。點照片可放大。</p></div>
+<section class="photo-gallery" aria-label="地下室清掃現場照片">
+<figure><a href="board-photos/1150122-basement-9.webp"><img src="board-photos/1150122-basement-9.webp" alt="燈具旁蜘蛛網" loading="lazy"></a><figcaption>燈具旁蜘蛛網</figcaption></figure>
+<figure><a href="board-photos/1150122-basement-10.webp"><img src="board-photos/1150122-basement-10.webp" alt="牆角清理前" loading="lazy"></a><figcaption>牆角清理前</figcaption></figure>
+<figure><a href="board-photos/1150122-basement-17.webp"><img src="board-photos/1150122-basement-17.webp" alt="清掃作業現場" loading="lazy"></a><figcaption>清掃作業現場</figcaption></figure>
+</section>
+</article>
+<article data-category="repair" id="roof-cleaning">
+<div><span class="category">維修改善</span> · <time datetime="2026-01-22">115年1月22日</time><h2>兩棟頂樓排水口清掃</h2><p>清除排水口及周邊牆角、地面的積塵與雜物。以下是同一位置的清掃前後對照，點照片可放大。</p></div>
+<h3 class="photo-pair-title">白牆旁排水區</h3><section class="photo-gallery photo-pair" aria-label="白牆旁排水區清掃前後">
+<figure><a href="board-photos/1150122-roof-1.webp"><img src="board-photos/1150122-roof-1.webp" alt="白牆旁排水區清掃前現況" loading="lazy"></a><figcaption>清掃前</figcaption></figure>
+<figure><a href="board-photos/1150122-roof-4.webp"><img src="board-photos/1150122-roof-4.webp" alt="白牆旁排水區清掃後現況" loading="lazy"></a><figcaption>清掃後</figcaption></figure>
+</section>
+<h3 class="photo-pair-title">排水口旁牆角</h3><section class="photo-gallery photo-pair" aria-label="排水口旁牆角清掃前後">
+<figure><a href="board-photos/1150122-roof-5.webp"><img src="board-photos/1150122-roof-5.webp" alt="排水口旁牆角清掃前現況" loading="lazy"></a><figcaption>清掃前</figcaption></figure>
+<figure><a href="board-photos/1150122-roof-7.webp"><img src="board-photos/1150122-roof-7.webp" alt="排水口旁牆角清掃後現況" loading="lazy"></a><figcaption>清掃後</figcaption></figure>
+</section>
+<h3 class="photo-pair-title">黃牆旁地磚</h3><section class="photo-gallery photo-pair" aria-label="黃牆旁地磚清掃前後">
+<figure><a href="board-photos/1150122-roof-8.webp"><img src="board-photos/1150122-roof-8.webp" alt="黃牆旁地磚清掃前現況" loading="lazy"></a><figcaption>清掃前</figcaption></figure>
+<figure><a href="board-photos/1150122-roof-9.webp"><img src="board-photos/1150122-roof-9.webp" alt="黃牆旁地磚清掃後現況" loading="lazy"></a><figcaption>清掃後</figcaption></figure>
+</section>
+<h3 class="photo-pair-title">黃牆轉角</h3><section class="photo-gallery photo-pair" aria-label="黃牆轉角清掃前後">
+<figure><a href="board-photos/1150122-roof-15.webp"><img src="board-photos/1150122-roof-15.webp" alt="黃牆轉角清掃前現況" loading="lazy"></a><figcaption>清掃前</figcaption></figure>
+<figure><a href="board-photos/1150122-roof-14.webp"><img src="board-photos/1150122-roof-14.webp" alt="黃牆轉角清掃後現況" loading="lazy"></a><figcaption>清掃後</figcaption></figure>
+</section>
+</article>
+</div>
+<p id="empty" role="status" hidden>這個類別目前還沒有紀錄。</p>
+</main>
+<dialog id="album" aria-labelledby="album-heading">
+  <header class="album-toolbar">
+    <form method="dialog"><button type="submit" autofocus>返回公布欄</button></form>
+    <h2 id="album-heading"></h2>
+  </header>
+  <div class="album-photos"></div>
+</dialog>
+<script>
+const buttons = document.querySelectorAll('[data-filter]');
+const records = document.querySelectorAll('[data-category]');
+const empty = document.querySelector('#empty');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    for (const record of records) record.hidden = filter !== 'all' && record.dataset.category !== filter;
+    empty.hidden = Array.from(records).some(record => !record.hidden);
+  });
+}
+const album = document.querySelector('#album');
+const albumHeading = document.querySelector('#album-heading');
+const albumPhotos = album.querySelector('.album-photos');
+let albumOpener;
+album.addEventListener('close', () => {
+  albumPhotos.replaceChildren();
+  albumOpener?.focus({preventScroll:true});
+});
+for (const record of records) {
+  const figures = Array.from(record.querySelectorAll('figure'));
+  if (!figures.length || typeof album.showModal !== 'function') continue;
+
+  const originals = Array.from(record.children).filter(child =>
+    child.matches('figure, .photo-gallery, .photo-pair-title'));
+  const heading = record.querySelector('h2');
+  const title = heading.textContent;
+  const openAlbum = event => {
+    albumOpener = event.currentTarget;
+    albumHeading.textContent = title;
+    for (const original of originals) {
+      const copy = original.cloneNode(true);
+      for (const link of copy.querySelectorAll('a')) {
+        link.replaceWith(...link.childNodes);
+      }
+      albumPhotos.append(copy);
+    }
+    album.showModal();
+    album.scrollTop = 0;
+  };
+  const titleButton = document.createElement('button');
+  titleButton.type = 'button';
+  titleButton.className = 'album-title';
+  titleButton.textContent = title;
+  titleButton.setAttribute('aria-haspopup', 'dialog');
+  titleButton.addEventListener('click', openAlbum);
+  heading.replaceChildren(titleButton);
+
+  const preview = document.createElement('section');
+  preview.className = 'photo-gallery album-preview';
+  preview.setAttribute('aria-label', title + '照片預覽');
+  const paired = record.querySelector('.photo-pair');
+  for (const figure of figures.slice(0, paired ? 2 : 3)) {
+    const thumbnail = figure.cloneNode(true);
+    const imageLink = thumbnail.querySelector('a');
+    if (imageLink) imageLink.replaceWith(...imageLink.childNodes);
+    preview.append(thumbnail);
+  }
+  originals[0].before(preview);
+  for (const original of originals) original.remove();
+
+  const viewButton = document.createElement('button');
+  viewButton.type = 'button';
+  viewButton.className = 'album-link';
+  viewButton.textContent = '查看大圖（' + figures.length + ' 張）';
+  viewButton.setAttribute('aria-label', '查看' + title + '大圖，共' + figures.length + '張');
+  viewButton.setAttribute('aria-haspopup', 'dialog');
+  viewButton.addEventListener('click', openAlbum);
+  preview.after(viewButton);
+  for (const caption of record.querySelectorAll('p, figcaption')) {
+    if (caption.childElementCount === 0) {
+      caption.textContent = caption.textContent.replace(/，?點照片可放大。/g, '。').replace(/。。/g, '。');
+    }
+  }
+}
+</script>
+</body>
+</html>

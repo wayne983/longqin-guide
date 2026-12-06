@@ -10,43 +10,137 @@
 .topnav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:8px;background:#fffdf8;border:1px solid var(--line);border-radius:16px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 20px #25364a12}.topnav button{border:0;background:transparent;color:var(--ink);padding:10px 16px;border-radius:11px;font-weight:750;cursor:pointer}.topnav button.active{background:#5a7795;color:white}.res-hero{padding:34px 36px;background:linear-gradient(120deg,#718f7d,#6a8c9e);border-radius:26px;color:white;position:relative;overflow:hidden}.res-hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}.res-hero p{max-width:680px;color:#eef6f0;margin:0}.res-kicker{font-size:13px;letter-spacing:.13em;opacity:.85}.res-badge{display:inline-flex;margin-top:18px;padding:5px 12px;border:1px solid #ffffff75;border-radius:99px;font-size:13px}.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.guide-card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 24px #293c4d0a}.guide-card .icon{font-size:26px}.guide-card h3{margin:7px 0;font-size:18px}.guide-card p,.guide-card li{font-size:14px;color:var(--muted)}.guide-card p{margin:0}.guide-card ul{padding-left:19px;margin:8px 0 0}.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.app-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.app-card h3{margin:5px 0}.app-card p{margin:0 0 12px;color:var(--muted);font-size:14px}.app-card a,.link-button{display:inline-flex;margin:4px 5px 0 0;color:#315f78;font-weight:750;font-size:13px}.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.howto div{background:#f0f4fb;border-radius:14px;padding:14px}.howto b{display:block;color:var(--blue);margin-bottom:4px}.howto span{font-size:13px;color:var(--muted)}.important{border-left:4px solid var(--gold);background:#fff8e9;border-radius:0 14px 14px 0;padding:14px 17px;color:#72521d;font-size:14px}.placeholders{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.placeholders div{background:white;border:1px dashed #c9c1b4;border-radius:15px;padding:16px;color:var(--muted);font-size:14px}.tiny{font-size:12px;color:var(--muted)}@media(max-width:760px){.guide-grid,.app-grid,.placeholders{grid-template-columns:1fr 1fr}.howto{grid-template-columns:1fr 1fr}.res-hero{padding:27px 23px}}@media(max-width:460px){.guide-grid,.app-grid,.placeholders{grid-template-columns:1fr}.topnav button{flex:1;padding:9px 8px;font-size:14px}}
 
 
-.topnav a{display:inline-flex;text-decoration:none;background:transparent;color:var(--ink);padding:10px 16px;border-radius:11px;font-weight:750;align-items:center}.topnav a.active{background:#5a7795;color:white}.topnav a:focus-visible{outline:3px solid #d6a45f;outline-offset:2px}.home-cards .guide-card{display:flex;flex-direction:column;min-height:230px}.home-cards .guide-card p{flex:1}.home-cards .guide-card a{display:inline-flex;margin-top:12px;color:#315f78;font-weight:800;text-decoration:none}.home-cards .guide-card a:hover,.home-cards .guide-card a:focus-visible{text-decoration:underline}@media(max-width:760px){.topnav a{flex:1;justify-content:center;padding:9px 8px;font-size:14px}}@media(max-width:760px){.topnav{flex-wrap:nowrap;overflow-x:auto;gap:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}.topnav a{flex:0 0 auto;white-space:nowrap}}</style>
-</head>
-<body><main class="wrap">
-<nav class="topnav" aria-label="指南導覽"><a href="index.html">📚 指南首頁</a><a href="new-resident-guide.html">🏡 新住戶指南</a><a href="landlord-guide.html">🔑 房東出租指南</a><a class="active" href="governance-guide.html" aria-current="page">🤝 共治分工指南</a><a href="citizens-forum.html">🏛️ 公民議事廳</a></nav>
+.topnav a{display:inline-flex;text-decoration:none;background:transparent;color:var(--ink);padding:10px 16px;border-radius:11px;font-weight:750;align-items:center}.topnav a.active{background:#5a7795;color:white}.topnav a:focus-visible{outline:3px solid #d6a45f;outline-offset:2px}.home-cards .guide-card{display:flex;flex-direction:column;min-height:230px}.home-cards .guide-card p{flex:1}.home-cards .guide-card a{display:inline-flex;margin-top:12px;color:#315f78;font-weight:800;text-decoration:none}.home-cards .guide-card a:hover,.home-cards .guide-card a:focus-visible{text-decoration:underline}@media(max-width:760px){.topnav a{flex:1;justify-content:center;padding:9px 8px;font-size:14px}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="cute-theme">/* ===== 浪琴華廈 可愛風主題（疊在原本樣式之後）===== */
+:root{
+  --ink:#3d3848;--muted:#5c5668;--paper:#fff8f1;--white:#fff;
+  --blue:#3a6fb0;--teal:#2f8a5c;--gold:#e9b44c;--line:#f1e4d6;--soft:#fff3ea;
+  --pink:#ffe9df;--green:#e3f4ea;
+  --peach:#ffe3d3;--peach-d:#d9623d;--mint:#dff3e8;--butter:#fff2c9;--lilac:#ece5fb;--sky:#e0eefc;
+  --shadow:0 6px 0 var(--line);
+}
+html{scroll-padding-top:70px}
+body{
+  background:var(--paper)!important;color:var(--ink)!important;
+  font-family:"Huninn",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif!important;
+  background-image:radial-gradient(#f6e6d6 1.2px,transparent 1.2px)!important;background-size:22px 22px!important;
+}
+a{color:#2f5f9e}
+.cute-top{position:sticky;top:0;z-index:50;background:rgba(255,248,241,.94);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.cute-top-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.cute-brand{font-weight:700;white-space:nowrap;font-size:15px;text-decoration:none;color:var(--ink)!important}
+.cute-nav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cute-nav::-webkit-scrollbar{display:none}
+.cute-nav a{flex:0 0 auto!important;white-space:nowrap;text-decoration:none;font-size:14px!important;font-weight:400!important;
+  padding:6px 12px!important;border-radius:999px!important;background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.cute-nav a[aria-current="page"]{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.hero,.res-hero,body>main>header{
+  background:linear-gradient(135deg,#ffe3d3 0%,#fff2c9 55%,#dff3e8 100%)!important;
+  color:var(--ink)!important;border:4px solid #fff;box-shadow:0 8px 24px rgba(160,110,70,.13)!important;border-radius:26px!important;
+}
+.hero:after{border-color:rgba(255,255,255,.7)!important;box-shadow:0 0 0 28px rgba(255,255,255,.25),0 0 0 58px rgba(255,255,255,.15)!important}
+.hero h1,.res-hero h1,body>main>header h1{color:var(--ink)!important}
+.hero p,.res-hero p,body>main>header p{color:var(--muted)!important}
+.kicker,.res-kicker{display:inline-block;opacity:1!important;color:var(--peach-d)!important;background:#fff;padding:2px 14px;border-radius:999px}
+.draft,.res-badge,.hero-note span{background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.hero .slogan{color:var(--peach-d)!important}
+.btn{border-radius:999px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important;box-shadow:0 3px 0 var(--line)}
+.btn.secondary{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.btn.light{background:var(--soft)!important}
+.section h2,.section-head h2{color:var(--ink)}
+.section-head p,.intro,.small,.tiny,.foot,footer{color:var(--muted)!important}
+.role,.guide-card,.app-card,.panel,.mini,.card,.detail,.doc-row,.progress-row,.privacy-box,.placeholders div,body>main article{
+  border:2px solid var(--line)!important;border-radius:22px!important;box-shadow:0 4px 0 var(--line)!important;background:#fff!important;
+}
+.role p,.guide-card p,.guide-card li,.app-card p,.panel ul,.mini span,.card p,.detail>p,.step p,.howto span,.scenario span,.doc-row p,.progress-row p{color:var(--muted)!important}
+.role .icon,.guide-card .icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--peach)!important}
+.guide-card:nth-child(4n+2) .icon,.role:nth-child(2) .icon{background:var(--butter)!important}
+.guide-card:nth-child(4n+3) .icon,.role:nth-child(3) .icon{background:var(--mint)!important}
+.guide-card:nth-child(4n+4) .icon,.role:nth-child(4) .icon{background:var(--lilac)!important}
+.step,.howto div,.authority div,.pill,.process span,.quick-nav b{background:var(--soft)!important;border-color:var(--line)!important;border-radius:16px}
+.step small{color:var(--peach-d)!important}
+.quick-nav a{border:2px solid var(--line)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--line)!important}
+.tab{border-radius:999px!important;border:1.5px solid var(--line)!important}
+.tab.active{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.scenario{border:2px solid var(--line)!important;border-radius:18px!important}
+.scenario:hover,.scenario.active{border-color:#f0b9a0!important;background:#fff6f0!important}
+.notice,.important,.callout{border-left:0!important;border-radius:20px!important;background:var(--butter)!important;color:var(--ink)!important}
+.callout.privacy{background:var(--mint)!important}
+.callout strong{color:var(--ink)!important}
+.eyebrow,.badge,.status{border-radius:999px!important}
+.map-cta{background:var(--ink)!important;box-shadow:0 3px 0 #bfb3a6!important}
+body>main .filters button{border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+body>main .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+body>main article figure img{border-radius:0}
+body>main time,body>main .category{color:var(--muted)}
+#album{border-radius:22px!important;border:2px solid var(--line)!important}
+.album-toolbar{background:var(--paper)!important}
+@media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html" aria-current="page">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main class="wrap">
+
 <header class="hero"><div class="kicker">浪琴華廈 · 住戶共治指南</div><h1>一起分工，<br>社區更安心</h1><p>管委會負責共同討論與決議；委員依專長分工；樓長、志工與現場聯絡窗口協助傳達和執行。點選情境，看看事情會怎麼往下走。</p><span class="draft">制度討論版｜正式職務與流程以管委會確認為準</span></header>
 <section class="section"><div class="section-head"><h2>先認識每個角色</h2><p>不是每個人都要做全部的事</p></div><div class="role-grid">
 <article class="role"><div class="icon">🏛️</div><h3>管理委員會</h3><p>共同討論重要事項、依程序表決；安排委員主責與協助，追蹤執行並公開適合公告的進度。</p></article>
 <article class="role"><div class="icon">🧭</div><h3>主任委員</h3><p>召集會議、整合與執行決議、對外代表及緊急協調。<em>依委員會決議辦理，不單獨取代團隊決策。</em></p></article>
 <article class="role"><div class="icon">🏠</div><h3>樓長／樓層關懷夥伴</h3><p>傳達本層通知、回報異常、協助新住戶認識社區、彙整意見；是聯絡窗口，不是值班或修繕人員。</p></article>
-<article class="role"><div class="icon">🤝</div><h3>志工</h3><p>依自己的時間和專長，協助公告、活動、巡視或文書。</p></article>
-</div><div class="notice"><b>目前社區沒有專職管理員。</b>所以「樓長」是住戶的聯絡窗口，負責轉達和回報，不是值班或修繕人員。</div></section>
+<article class="role"><div class="icon">🤝</div><h3>志工／管理室聯絡</h3><p>志工依時間與專長協助公告、活動、巡視或文書。管理室／樓管若有配置，可協助現場聯繫與轉達。</p></article>
+</div><div class="notice"><b>目前社區沒有專職管理員。</b>因此這份圖把「樓長」定位為住戶聯絡窗口；管理室／樓管僅作為未來若有配置時的現場協助角色。</div></section>
 <section class="section"><div class="section-head"><h2>一頁式分工圖</h2><p><a href="分工總覽圖.svg" download style="color:#245b7a;font-weight:700">下載圖解版 SVG ↓</a></p></div><img src="分工總覽圖.svg" alt="浪琴華廈共治分工總覽圖" style="display:block;width:min(100%,720px);margin:auto;border-radius:18px;box-shadow:var(--shadow)"></section>
 <section class="section"><div class="section-head"><h2>遇到事情，點選看看怎麼處理</h2><p>先回報，再由主責跟進；需要決定時交由管委會討論</p></div><div class="tabs" id="tabs"></div><div class="scenarios" id="scenarios"></div><div class="detail" id="detail" aria-live="polite"></div></section>
 <section class="section"><div class="section-head"><h2>委員分工｜一人主責、一人協助</h2><p>以下職務是討論草案，可依人數、能力與意願調整 <span class="badge">草案</span></p></div><div class="roles7">
-<div class="mini"><b>主任委員</b><span>召集、協調、對外代表、緊急聯繫</span></div><div class="mini"><b>財務委員</b><span>收支、憑證、帳務與財務報表</span></div><div class="mini"><b>監察委員</b><span>核對帳務、合約、決議與執行情況</span></div><div class="mini"><b>修繕委員</b><span>設備巡查、廠商聯繫、估價與施工追蹤</span></div><div class="mini"><b>環境安全委員</b><span>清潔、垃圾、公共空間與安全改善</span></div><div class="mini"><b>社區生活委員</b><span>社區活動、住戶交流與志工安排</span></div><div class="mini"><b>行政資訊委員</b><span>公告、表單、紀錄、檔案備份與資訊整理</span></div></div></section>
+<div class="mini"><b>主任委員</b><span>召集、協調、對外代表、緊急聯繫</span></div><div class="mini"><b>財務委員</b><span>收支、憑證、帳務與財務報表</span></div><div class="mini"><b>監察委員</b><span>核對帳務、合約、決議與執行情況</span></div><div class="mini"><b>修繕委員</b><span>設備巡查、廠商聯繫、估價與施工追蹤</span></div><div class="mini"><b>環境委員</b><span>清潔、垃圾與公共環境維護</span></div><div class="mini"><b>活動委員</b><span>社區活動、住戶交流與志工安排</span></div><div class="mini"><b>數位行政委員</b><span>公告、表單、紀錄、檔案備份與資訊整理</span></div></div></section>
 <section class="section two"><article class="panel"><h3>樓長可以協助</h3><ul><li>提醒本層住戶留意社區通知</li><li>回報異味、漏水、警報等異常狀況</li><li>協助新住戶了解基本社區資訊</li><li>收集並轉達住戶建議</li></ul></article><article class="panel"><h3>事情怎麼交接</h3><div class="handoff"><span class="pill">主責委員</span><span class="arr">＋</span><span class="pill">協助委員／志工</span><span class="arr">→</span><span class="pill">留下紀錄</span><span class="arr">→</span><span class="pill">下屆接得上</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:0">舊委員陪伴新委員交接，保存帳務、廠商、修繕與決議紀錄；制度建議先試行，再依實際情況調整。</p></article></section>
+<section class="section" id="community-award" aria-labelledby="community-award-title">
+  <div class="section-head"><h2 id="community-award-title">優良公寓大廈評選</h2><p>臺南市社區獎｜申請與成果整理</p></div>
+  <div class="notice"><strong>115年度評選已結束。</strong>116年度報名日期、組別資格與送件規定，以工務局當年度公告為準。</div>
+  <div class="two">
+    <article class="panel">
+      <h3>管委會怎麼報名</h3>
+      <ol>
+        <li>核對使用執照年度和戶數。浪琴可先參考長青組，並確認最新的管委會報備資料。</li>
+        <li>徵件公告後，下載當年度報名表和附件，由管委會指定聯絡人，依簡章期限及方式送件。</li>
+        <li>參考上一屆流程，先送書面資料，通過初審後準備實地訪查。</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <h3>先備妥哪些資料</h3>
+      <ul>
+        <li>使用執照、管理組織報備證明、最近一次變更報備核准函與現任委員名冊。</li>
+        <li>最近一期建築物公共安全及消防安全設備檢修申報相關文件，依社區適用情形準備。</li>
+        <li>公共空間照片、維護紀錄、活動或志工紀錄，以及改善前後的成果。</li>
+      </ul>
+    </article>
+  </div>
+  <article class="panel">
+    <h3>浪琴可準備的成果</h3>
+    <p>從防火門改善、水肥清運與志工交接、新住戶指南及緊急聯絡圖卡開始。每個案例記下原有問題、參與者、處理方式與成果，搭配照片或紀錄。公民議事廳可在實際運作後補入成果。</p>
+    <p>評選面向包括管理維護、社區營造、友善設施、節能減碳與社區綠化。</p>
+    <p><a href="https://publicworks.tainan.gov.tw/cl.aspx?n=44859">工務局115年度公告與簡章</a> ・ <a href="https://www.tainan.gov.tw/News_Content.aspx?n=13370&amp;s=8847866&amp;sms=9748">115年度頒獎紀錄與照片</a></p>
+  </article>
+</section>
 <footer class="foot">本頁依浪琴華廈共治運作討論草案整理；涉及正式權限、表決、補貼或規約事項，仍須依社區現行規約與正式程序確認。</footer>
 </main>
 <script>
 const data={
 住戶:[
 {title:"公共區域漏水或設備異常",who:"回報樓長／管委會修繕窗口",steps:[["發現狀況","記下位置、時間；安全許可時拍照"],["通知窗口","告知樓長或直接通知管委會主責"],["主責跟進","修繕委員了解狀況、聯絡廠商或安排勘查"],["需要決議","涉及支出或重大修繕時，提管委會依程序討論"]],decision:"樓長協助轉達與補充資訊；不負責判斷工程、承諾費用或自行決定施工。"},
-{title:"想了解公告或提出建議",who:"行政資訊委員／樓長",steps:[["提出問題","可透過公告所列聯絡方式或樓長反映"],["整理內容","行政資訊或相關委員確認資料"],["分派主責","由對應委員回覆；需現場確認則安排查看"],["適合公開","重要處理結果以不涉及個資的方式公告"]],decision:"涉及住戶個資或個別糾紛時，改由管委會依適當方式處理，不在公開公告揭露細節。"},
-{title:"想參加志工或活動",who:"社區生活委員／志工聯絡人",steps:[["表達意願","說明想協助的項目與可投入時間"],["媒合工作","依專長安排公告、活動、巡視、文書等任務"],["確認窗口","每件事有主責人與協助者"],["完成回報","把完成情況交回主責，留下必要紀錄"]],decision:"志工協助執行、提供資訊；正式討論、表決與決策由管理委員負責。"},
+{title:"想了解公告或提出建議",who:"數位行政委員／樓長",steps:[["提出問題","可透過公告所列聯絡方式或樓長反映"],["整理內容","數位行政或相關委員確認資料"],["分派主責","由對應委員回覆；需現場確認則安排查看"],["適合公開","重要處理結果以不涉及個資的方式公告"]],decision:"涉及住戶個資或個別糾紛時，改由管委會依適當方式處理，不在公開公告揭露細節。"},
+{title:"想參加志工或活動",who:"活動委員／志工聯絡人",steps:[["表達意願","說明想協助的項目與可投入時間"],["媒合工作","依專長安排公告、活動、巡視、文書等任務"],["確認窗口","每件事有主責人與協助者"],["完成回報","把完成情況交回主責，留下必要紀錄"]],decision:"志工協助執行、提供資訊；正式討論、表決與決策由管理委員負責。"},
 {title:"遇到立即危險或火警",who:"先聯絡消防／警察等緊急單位",steps:[["先確保安全","離開危險區域，提醒附近人員"],["打緊急電話","火警或救護請撥 119；治安事件撥 110"],["通知社區","安全許可時通知管委會或樓長"],["後續紀錄","由管委會協助後續聯繫與狀況整理"]],decision:"緊急狀況先由專業緊急單位處理，不要等待樓長或管委會回覆。"}
 ],
 樓長:[
-{title:"本層通知要提醒住戶",who:"樓長協助轉達；行政資訊提供公告",steps:[["收到公告","確認日期、樓層與影響範圍"],["協助提醒","在適當管道轉傳或口頭提醒"],["住戶有疑問","彙整問題交給公告主責委員"],["補充更新","有新資訊時協助傳達更新內容"]],decision:"正式內容由管委會確認；樓長協助傳達，不需要替公告內容作承諾。"},
-{title:"發現漏水、異味或警報",who:"回報管委會主責；必要時同步緊急單位",steps:[["先看安全","不要進入有危險疑慮的區域"],["記錄重點","位置、時間、現象；可安全拍照再拍"],["通知窗口","回報樓長或管委會修繕窗口"],["追蹤處理","主責委員聯繫相關人員並回覆進度"]],decision:"樓長是通報窗口，不是維修人員，也不需 24 小時待命。"},
-{title:"新住戶搬入或想認識社區",who:"樓長／社區生活委員",steps:[["簡單打招呼","介紹樓長聯絡方式"],["提供基本資訊","說明公告、垃圾與常用聯絡管道"],["有進一步問題","轉給對應委員或正式公告"],["尊重個人資料","不蒐集不必要的住戶資訊"]],decision:"以鄰里關懷與資訊轉達為主，不承擔管委會的正式職權。"},
+{title:"本層通知要提醒住戶",who:"樓長協助轉達；數位行政提供公告",steps:[["收到公告","確認日期、樓層與影響範圍"],["協助提醒","在適當管道轉傳或口頭提醒"],["住戶有疑問","彙整問題交給公告主責委員"],["補充更新","有新資訊時協助傳達更新內容"]],decision:"正式內容由管委會確認；樓長協助傳達，不需要替公告內容作承諾。"},
+{title:"發現漏水、異味或警報",who:"回報管委會主責；必要時同步緊急單位",steps:[["先看安全","不要進入有危險疑慮的區域"],["記錄重點","位置、時間、現象；可安全拍照再拍"],["通知窗口","回報管委會修繕窗口或管理室（若有）"],["追蹤處理","主責委員聯繫相關人員並回覆進度"]],decision:"樓長是通報窗口，不是維修人員，也不需 24 小時待命。"},
+{title:"新住戶搬入或想認識社區",who:"樓長／活動委員",steps:[["簡單打招呼","介紹樓長聯絡方式"],["提供基本資訊","說明公告、垃圾與常用聯絡管道"],["有進一步問題","轉給對應委員或正式公告"],["尊重個人資料","不蒐集不必要的住戶資訊"]],decision:"以鄰里關懷與資訊轉達為主，不承擔管理室或管委會的正式職權。"},
 {title:"住戶提出意見或建議",who:"樓長彙整轉交相關委員",steps:[["聽取重點","記下想改善的事與地點"],["區分個案","涉及個人糾紛時避免公開轉傳"],["送交窗口","交給對應委員或管委會討論"],["回覆住戶","由主責回覆受理情況或後續安排"]],decision:"樓長不替住戶承諾結果；決策按管委會程序進行。"}
 ],
 志工:[
-{title:"想幫忙公告或文書",who:"行政資訊委員主責，志工協助",steps:[["說明擅長項目","例如打字、排版、手機操作"],["確認任務範圍","由主責委員提供內容與期限"],["完成初稿","需要時由另一位協助者覆核"],["正式發布","公告經管委會確認後發布"]],decision:"正式公告由管委會確認；志工協助整理與傳達。"},
-{title:"想幫忙環境巡視",who:"環境安全委員／修繕委員",steps:[["選擇範圍","依時間認領公共區域或設備"],["觀察記錄","回報日期、位置與狀況"],["交給主責","由委員判斷後續清潔或修繕安排"],["需要支出","依程序提案或共同決議"]],decision:"志工回報事實與照片，不自行承攬維修或使用公款。"},
-{title:"想協助住戶活動",who:"社區生活委員主責，志工分工",steps:[["提出活動想法","告知大致形式與可協助時間"],["評估安排","社區生活委員整理人力、場地與需求"],["確認預算","涉及支出時交管委會依程序討論"],["分工執行","活動後整理收支與回饋"]],decision:"志工提供協助；活動與預算依管委會程序確認。"},
-{title:"不知道自己適合做什麼",who:"社區生活委員或委員會協助媒合",steps:[["選時間","說明平日／假日可投入時段"],["選方式","偏好現場、聯絡、文書或偶爾支援"],["小任務開始","先安排一次性、範圍清楚的任務"],["做完再調整","依體驗與意願安排下一次"]],decision:"不需每個人都會電腦；社區需要不同能力互相補位。"}
+{title:"想幫忙公告或文書",who:"數位行政委員主責，志工協助",steps:[["說明擅長項目","例如打字、排版、手機操作"],["確認任務範圍","由主責委員提供內容與期限"],["完成初稿","需要時由另一位協助者覆核"],["正式發布","公告經管委會確認後發布"]],decision:"正式公告由管委會確認；志工協助整理與傳達。"},
+{title:"想幫忙環境巡視",who:"環境委員／修繕委員",steps:[["選擇範圍","依時間認領公共區域或設備"],["觀察記錄","回報日期、位置與狀況"],["交給主責","由委員判斷後續清潔或修繕安排"],["需要支出","依程序提案或共同決議"]],decision:"志工回報事實與照片，不自行承攬維修或使用公款。"},
+{title:"想協助住戶活動",who:"活動委員主責，志工分工",steps:[["提出活動想法","告知大致形式與可協助時間"],["評估安排","活動委員整理人力、場地與需求"],["確認預算","涉及支出時交管委會依程序討論"],["分工執行","活動後整理收支與回饋"]],decision:"志工提供協助；活動與預算依管委會程序確認。"},
+{title:"不知道自己適合做什麼",who:"活動委員或委員會協助媒合",steps:[["選時間","說明平日／假日可投入時段"],["選方式","偏好現場、聯絡、文書或偶爾支援"],["小任務開始","先安排一次性、範圍清楚的任務"],["做完再調整","依體驗與意願安排下一次"]],decision:"不需每個人都會電腦；社區需要不同能力互相補位。"}
 ],
 管委會:[
 {title:"收到修繕或重大支出提案",who:"修繕委員整理資料，委員會依程序決議",steps:[["確認需求","釐清位置、影響範圍與急迫性"],["蒐集資料","視情況安排勘查、詢價與替代方案"],["委員討論","載明出席、意見與表決結果"],["指定執行人","追蹤施工、付款與完成紀錄"]],decision:"單一主責委員可整理與追蹤；需共同決定的事項交管委會討論表決。"},
