@@ -109,6 +109,20 @@ body>main time,body>main .category{color:var(--muted)}
 .album-toolbar{background:var(--paper)!important}
 @media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 本頁目錄＋回到頂端 */
+.page-toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 4px;padding:2px 2px 6px}
+.page-toc::-webkit-scrollbar{display:none}
+.page-toc b{flex:0 0 auto;align-self:center;font-size:14px;color:var(--muted)}
+.page-toc a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;
+  background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--ink)!important}
+.page-toc a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media(min-width:761px){.page-toc{flex-wrap:wrap}}
+.to-top{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:#fff!important;text-decoration:none;font-size:20px;box-shadow:0 4px 12px rgba(60,40,30,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+section[id]:target .section-head h2,section[id]:target>h2{background:linear-gradient(transparent 60%,#ffe3d3 60%)}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html" aria-current="page">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main>
 
@@ -270,5 +284,5 @@ for (const record of records) {
   }
 }
 </script>
-</body>
+<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script></body>
 </html>

@@ -77,19 +77,33 @@ body>main time,body>main .category{color:var(--muted)}
 .album-toolbar{background:var(--paper)!important}
 @media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 本頁目錄＋回到頂端 */
+.page-toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 4px;padding:2px 2px 6px}
+.page-toc::-webkit-scrollbar{display:none}
+.page-toc b{flex:0 0 auto;align-self:center;font-size:14px;color:var(--muted)}
+.page-toc a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;
+  background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--ink)!important}
+.page-toc a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media(min-width:761px){.page-toc{flex-wrap:wrap}}
+.to-top{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:#fff!important;text-decoration:none;font-size:20px;box-shadow:0 4px 12px rgba(60,40,30,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+section[id]:target .section-head h2,section[id]:target>h2{background:linear-gradient(transparent 60%,#ffe3d3 60%)}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html" aria-current="page">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main class="wrap">
 
-<header class="hero"><div class="kicker">浪琴華廈 · 住戶共治指南</div><h1>一起分工，<br>社區更安心</h1><p>管委會負責共同討論與決議；委員依專長分工；樓長、志工與現場聯絡窗口協助傳達和執行。點選情境，看看事情會怎麼往下走。</p><span class="draft">制度討論版｜正式職務與流程以管委會確認為準</span></header>
-<section class="section"><div class="section-head"><h2>先認識每個角色</h2><p>不是每個人都要做全部的事</p></div><div class="role-grid">
+<header class="hero"><div class="kicker">浪琴華廈 · 住戶共治指南</div><h1>一起分工，<br>社區更安心</h1><p>管委會負責共同討論與決議；委員依專長分工；樓長、志工與現場聯絡窗口協助傳達和執行。點選情境，看看事情會怎麼往下走。</p><span class="draft">制度討論版｜正式職務與流程以管委會確認為準</span></header><nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#roles">👥 角色</a><a href="#chart">🗺️ 分工圖</a><a href="#scenarios">🧩 遇到狀況</a><a href="#duties">📋 委員分工</a><a href="#community-award">🏆 優良社區評選</a></nav>
+<section class="section" id="roles"><div class="section-head"><h2>先認識每個角色</h2><p>不是每個人都要做全部的事</p></div><div class="role-grid">
 <article class="role"><div class="icon">🏛️</div><h3>管理委員會</h3><p>共同討論重要事項、依程序表決；安排委員主責與協助，追蹤執行並公開適合公告的進度。</p></article>
 <article class="role"><div class="icon">🧭</div><h3>主任委員</h3><p>召集會議、整合與執行決議、對外代表及緊急協調。<em>依委員會決議辦理，不單獨取代團隊決策。</em></p></article>
 <article class="role"><div class="icon">🏠</div><h3>樓長／樓層關懷夥伴</h3><p>傳達本層通知、回報異常、協助新住戶認識社區、彙整意見；是聯絡窗口，不是值班或修繕人員。</p></article>
 <article class="role"><div class="icon">🤝</div><h3>志工／管理室聯絡</h3><p>志工依時間與專長協助公告、活動、巡視或文書。管理室／樓管若有配置，可協助現場聯繫與轉達。</p></article>
 </div><div class="notice"><b>目前社區沒有專職管理員。</b>因此這份圖把「樓長」定位為住戶聯絡窗口；管理室／樓管僅作為未來若有配置時的現場協助角色。</div></section>
-<section class="section"><div class="section-head"><h2>一頁式分工圖</h2><p><a href="分工總覽圖.svg" download style="color:#245b7a;font-weight:700">下載圖解版 SVG ↓</a></p></div><img src="分工總覽圖.svg" alt="浪琴華廈共治分工總覽圖" style="display:block;width:min(100%,720px);margin:auto;border-radius:18px;box-shadow:var(--shadow)"></section>
+<section class="section" id="chart"><div class="section-head"><h2>一頁式分工圖</h2><p><a href="分工總覽圖.svg" download style="color:#245b7a;font-weight:700">下載圖解版 SVG ↓</a></p></div><img src="分工總覽圖.svg" alt="浪琴華廈共治分工總覽圖" style="display:block;width:min(100%,720px);margin:auto;border-radius:18px;box-shadow:var(--shadow)"></section>
 <section class="section"><div class="section-head"><h2>遇到事情，點選看看怎麼處理</h2><p>先回報，再由主責跟進；需要決定時交由管委會討論</p></div><div class="tabs" id="tabs"></div><div class="scenarios" id="scenarios"></div><div class="detail" id="detail" aria-live="polite"></div></section>
-<section class="section"><div class="section-head"><h2>委員分工｜一人主責、一人協助</h2><p>以下職務是討論草案，可依人數、能力與意願調整 <span class="badge">草案</span></p></div><div class="roles7">
+<section class="section" id="duties"><div class="section-head"><h2>委員分工｜一人主責、一人協助</h2><p>以下職務是討論草案，可依人數、能力與意願調整 <span class="badge">草案</span></p></div><div class="roles7">
 <div class="mini"><b>主任委員</b><span>召集、協調、對外代表、緊急聯繫</span></div><div class="mini"><b>財務委員</b><span>收支、憑證、帳務與財務報表</span></div><div class="mini"><b>監察委員</b><span>核對帳務、合約、決議與執行情況</span></div><div class="mini"><b>修繕委員</b><span>設備巡查、廠商聯繫、估價與施工追蹤</span></div><div class="mini"><b>環境委員</b><span>清潔、垃圾與公共環境維護</span></div><div class="mini"><b>活動委員</b><span>社區活動、住戶交流與志工安排</span></div><div class="mini"><b>數位行政委員</b><span>公告、表單、紀錄、檔案備份與資訊整理</span></div></div></section>
 <section class="section two"><article class="panel"><h3>樓長可以協助</h3><ul><li>提醒本層住戶留意社區通知</li><li>回報異味、漏水、警報等異常狀況</li><li>協助新住戶了解基本社區資訊</li><li>收集並轉達住戶建議</li></ul></article><article class="panel"><h3>事情怎麼交接</h3><div class="handoff"><span class="pill">主責委員</span><span class="arr">＋</span><span class="pill">協助委員／志工</span><span class="arr">→</span><span class="pill">留下紀錄</span><span class="arr">→</span><span class="pill">下屆接得上</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:0">舊委員陪伴新委員交接，保存帳務、廠商、修繕與決議紀錄；制度建議先試行，再依實際情況調整。</p></article></section>
 <section class="section" id="community-award" aria-labelledby="community-award-title">
@@ -151,4 +165,4 @@ const data={
 const tabs=Object.keys(data), tabBox=document.querySelector('#tabs'), sceneBox=document.querySelector('#scenarios'), detail=document.querySelector('#detail');let current=tabs[0],selected=0;
 function render(){tabBox.innerHTML=tabs.map((t,i)=>`<button class="tab ${t===current?'active':''}" data-tab="${t}">${t}的視角</button>`).join('');sceneBox.innerHTML=data[current].map((x,i)=>`<button class="scenario ${i===selected?'active':''}" data-item="${i}"><b>${x.title}</b><span>${x.who}</span></button>`).join('');const d=data[current][selected];detail.innerHTML=`<h3>${d.title}</h3><p>主要聯絡：${d.who}</p><div class="steps">${d.steps.map((s,i)=>`<div class="step"><small>第 ${i+1} 步</small><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div><div class="authority"><div><b>角色界線</b><br>${d.decision}</div><div><b>共同原則</b><br>每項工作盡量有一位主責、一位協助；重要決議與進度留下紀錄。</div></div>`;tabBox.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{current=b.dataset.tab;selected=0;render()});sceneBox.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.item);render()})}render();
 </script>
-</body></html>
+<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script></body></html>

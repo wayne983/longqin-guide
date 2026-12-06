@@ -77,42 +77,56 @@ body>main time,body>main .category{color:var(--muted)}
 .album-toolbar{background:var(--paper)!important}
 @media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 本頁目錄＋回到頂端 */
+.page-toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 4px;padding:2px 2px 6px}
+.page-toc::-webkit-scrollbar{display:none}
+.page-toc b{flex:0 0 auto;align-self:center;font-size:14px;color:var(--muted)}
+.page-toc a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;
+  background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--ink)!important}
+.page-toc a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media(min-width:761px){.page-toc{flex-wrap:wrap}}
+.to-top{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:#fff!important;text-decoration:none;font-size:20px;box-shadow:0 4px 12px rgba(60,40,30,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+section[id]:target .section-head h2,section[id]:target>h2{background:linear-gradient(transparent 60%,#ffe3d3 60%)}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html" aria-current="page">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main class="wrap">
 
-<header class="res-hero"><div class="res-kicker">浪琴華廈 · 新住戶歡迎指南</div><h1>搬進新家，<br>社區大小事一次看懂</h1><p>從加入社區、使用 App，到門禁收件與緊急求助，先看這份簡單指南。內容仍可依住戶實際使用情況一起補充。</p><span class="res-badge">新住戶版 · 初稿</span></header>
-<section class="section"><div class="section-head"><h2>入住後，先完成這幾件事</h2><p>有需要時再逐項設定，不必一次弄懂全部</p></div><div class="howto">
+<header class="res-hero"><div class="res-kicker">浪琴華廈 · 新住戶歡迎指南</div><h1>搬進新家，<br>社區大小事一次看懂</h1><p>從加入社區、使用 App，到門禁收件與緊急求助，先看這份簡單指南。內容仍可依住戶實際使用情況一起補充。</p><span class="res-badge">新住戶版 · 初稿</span></header><nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#first-steps">✅ 入住先做</a><a href="#apps">📱 App</a><a href="#fee">💰 管理費</a><a href="#access">📦 門禁收件</a><a href="#garbage">🗑️ 垃圾清運</a><a href="#emergency">🚨 緊急求助</a><a href="#nearby">🏪 附近生活</a><a href="#share">💬 社區分享</a></nav>
+<section class="section" id="first-steps"><div class="section-head"><h2>入住後，先完成這幾件事</h2><p>有需要時再逐項設定，不必一次弄懂全部</p></div><div class="howto">
 <div><b>① 聯絡社區</b><span>向管委會索取最新 LINE 社群加入方式與公告管道。</span></div><div><b>② 設定 App</b><span>依社區設備下載中保好生活、睿立；中保無限加依家中保全設備確認。</span></div><div><b>③ 確認繳費</b><span>查看最新管理費繳費單及期限，依繳費單方式辦理。</span></div><div><b>④ 認識公共設備</b><span>記住訪客門禁、包裹架、電梯緊急通話與中庭 AED 的位置。</span></div>
 </div></section>
-<section class="section"><div class="section-head"><h2>住戶常用 App</h2><p>請確認開發者名稱與 App 圖示，再下載使用</p></div><div class="app-grid">
+<section class="section" id="apps"><div class="section-head"><h2>住戶常用 App</h2><p>請確認開發者名稱與 App 圖示，再下載使用</p></div><div class="app-grid">
 <article class="app-card"><div class="icon">📱</div><h3>中保好生活</h3><p>社區公告、包裹通知、智慧開門與管理費等功能。社區實際開通項目以本大樓設定為準。</p><a href="https://www.secom.com.tw/app_download.html" target="_blank" rel="noopener">中保官方下載頁 ↗</a><a href="https://www.glf.tw/instructions" target="_blank" rel="noopener">使用教學 ↗</a></article>
 <article class="app-card"><div class="icon">🔔</div><h3>中保無限加</h3><p>用於中保居家保全系統的警戒／解除等操作。是否適用本社區或個別住戶，請先依家中設備及服務確認。</p><a href="https://play.google.com/store/apps/details?id=com.secom.myvita3" target="_blank" rel="noopener">Google Play ↗</a><a href="https://apps.apple.com/tw/app/id1517748974" target="_blank" rel="noopener">App Store ↗</a></article>
 <article class="app-card"><div class="icon">🚪</div><h3>Renova 睿立</h3><p>搭配本大樓門口機使用影像對講及遠端開門。請依門口機呼叫與手機權限設定操作。</p><a href="https://play.google.com/store/apps/details?id=tw.gigatech.reega" target="_blank" rel="noopener">Google Play ↗</a><a href="https://apps.apple.com/tw/search?term=Renova%20%E7%9D%BF%E7%AB%8B" target="_blank" rel="noopener">App Store 搜尋 ↗</a></article>
 </div><p class="tiny">下載連結及功能依官方上架資訊整理；安裝後仍需完成社區或設備端開通。</p></section>
-<section class="section"><div class="section-head"><h2>管理費與社區公告</h2><p>以當期資料為準</p></div><div class="guide-grid">
+<section class="section" id="fee"><div class="section-head"><h2>管理費與社區公告</h2><p>以當期資料為準</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">💳</div><h3>管理費繳費與折扣</h3><p>年繳享 7% 折扣，半年繳享 3% 折扣。使用「中保好生活」App 可用信用卡或超商條碼繳費。若要繳現金，請依社區公告的固定收款時段，由財委代收並索取收據。繳費前請核對期別、折扣後金額與期限；帳務疑問請聯絡財務窗口。</p></article>
 <article class="guide-card"><div class="icon">📣</div><h3>公告去哪裡看</h3><p>留意社區公告欄及已加入的社區 LINE／中保好生活通知。重要施工或停水停電資訊，請以正式公告內容與更新時間為準。</p></article>
 <article class="guide-card"><div class="icon">👋</div><h3>加入社區群組</h3><p>請向管委會或樓長索取目前有效的群組邀請連結／QR Code。加入後依群組說明閱讀公告並保持鄰里溝通禮貌。</p></article>
 </div></section>
-<section class="section"><div class="section-head"><h2>訪客門禁與收件</h2><p>開門前先確認來訪對象</p></div><div class="guide-grid">
+<section class="section" id="access"><div class="section-head"><h2>訪客門禁與收件</h2><p>開門前先確認來訪對象</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">🔐</div><h3>訪客來訪</h3><p>訪客使用中庭入口訪客系統聯絡住戶；住戶確認身分後，可依門口機／睿立 App 的設定遠端開門。請勿替不認識的人開門。</p></article>
 <article class="guide-card"><div class="icon">📦</div><h3>一般貨運包裹</h3><p>確認是自己的貨運後，可透過訪客系統遠端開門，請配送人員將物品放到中庭指定貨架；收到通知後儘快領取。</p></article>
 <article class="guide-card"><div class="icon">✉️</div><h3>掛號信件｜社區原則不代收</h3><p>《<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0050021" target="_blank" rel="noopener">郵件處理規則》第 48 條</a>列明掛號可由收件人、代收人或管理服務人員等簽收；這是郵件可交付對象的規定，並未要求社區必須代收。本社區沒有固定代收、通知與保管流程，因此請住戶自行收件或依郵局通知辦理招領。部分法院、政府或具期限性的文件可能涉及送達日期及法定期限；代收通知延誤、交接不清或郵件遺失，可能影響收件人權益並引起責任爭議。請留意招領通知與期限，必要時向郵局或寄件單位確認。中庭包裹架僅放一般貨運包裹，不放掛號信。</p></article>
 </div><div class="important" style="margin-top:12px"><b>安全提醒：</b>遠端開門前要確認對方身分與配送內容；不要將門禁權限或開門方式轉傳給陌生人。</div></section>
-<section class="section"><div class="section-head"><h2>垃圾清運與資源回收</h2><p>出門前留意清運日與垃圾車抵達時間</p></div><div class="guide-grid">
+<section class="section" id="garbage"><div class="section-head"><h2>垃圾清運與資源回收</h2><p>出門前留意清運日與垃圾車抵達時間</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">🗑️</div><h3>一般垃圾</h3><p>清運日為每週一、二、四、六。垃圾車約晚間 7:50 抵達台南市東區富農街一段 36 巷口，請依現場清運安排投放。</p></article>
 <article class="guide-card"><div class="icon">♻️</div><h3>資源回收</h3><p>回收日為每週一、二、四。請將可回收物先分類整理，並依當日清運安排交付。</p></article>
 <article class="guide-card"><div class="icon">📣</div><h3>出門前確認</h3><p>清運時間可能因臨時調整而變動，請留意社區公告及清運現場資訊；大型家具等特殊廢棄物請先確認處理方式。</p></article>
 </div></section>
-<section class="section"><div class="section-head"><h2>緊急時，先找到正確的協助</h2><p>本區資訊請新住戶入住時實際確認位置</p></div><div class="guide-grid">
+<section class="section" id="emergency"><div class="section-head"><h2>緊急時，先找到正確的協助</h2><p>本區資訊請新住戶入住時實際確認位置</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">🛗</div><h3>東、西棟電梯內的中保雲</h3><p>兩棟電梯內各設有一台中保雲，已確認可 24 小時緊急聯絡中保。遇到電梯受困或需要求助時，按下設備按鈕，說明棟別、樓層與狀況，並依服務人員指示處理。</p></article>
 <article class="guide-card"><div class="icon">☎️</div><h3>中庭管理室外的中保雲</h3><p>管理室外另設一台中保雲，同樣可 24 小時緊急聯絡中保。公共區域遇到緊急狀況時可按下設備按鈕聯絡服務人員；若有立即生命危險，請同步撥打 119。</p></article>
 <article class="guide-card"><div class="icon">🩹</div><h3>中庭 AED 急救設備</h3><p>中庭已標示 AED 設備位置；中保提供的操作教學尚待安排。遇到有人倒下且無反應時，請立即請旁人撥打 119，並依設備語音指示操作。</p></article>
 <article class="guide-card"><div class="icon">🚨</div><h3>其他立即危險</h3><p>火警或救護請撥 119；治安事件請撥 110。先確保自身安全、依現場狀況疏散，再通知管委會或樓長。</p></article>
 </div><div class="important" style="margin-top:12px"><b>請入住後確認：</b>電梯緊急按鈕位置、中庭 AED 的實際位置與外觀，以及最近的逃生出口。緊急通話按鈕是聯絡服務人員的設備，不取代 119／110。</div></section>
-<section class="section"><div class="section-head"><h2>附近生活導覽</h2><p>店家、採買、醫療與日常服務；住戶推薦，管委會確認後刊登</p></div><div id="community-guide-list" class="guide-grid" aria-live="polite"><div class="important">載入附近生活導覽中……</div></div></section>
+<section class="section" id="nearby"><div class="section-head"><h2>附近生活導覽</h2><p>店家、採買、醫療與日常服務；住戶推薦，管委會確認後刊登</p></div><div id="community-guide-list" class="guide-grid" aria-live="polite"><div class="important">載入附近生活導覽中……</div></div></section>
 <section class="section"><div class="section-head"><h2>好康好物分享</h2><p>食品、商品與優惠資訊，住戶自由參考</p></div><div id="community-goodie-list" class="guide-grid" aria-live="polite"><div class="important">載入好康好物分享中……</div></div><article class="guide-card" style="grid-column:1/-1;background:#fffaf0;border-color:#e8d7ae"><div class="icon">🍕</div><h3>老爹手工冷凍披薩｜1111 披薩狂歡節</h3><p><b>合作夥伴提供：</b>冷凍披薩可依產品包裝建議，以烤箱或氣炸鍋加熱。活動期間 2026/11/11–11/30，單筆滿 1,111 元折 111 元、滿 2,222 元折 222 元、滿 3,333 元折 333 元，依此類推。提供文案列出的折扣碼為 1291、1292、1293；各代碼適用商品及使用條件請以訂購頁為準。</p><p class="tiny">優惠期間、折扣與商品資訊由合作夥伴提供；價格、庫存、配送及活動規則請以訂購頁最新說明為準。本資訊供住戶自由參考，不代表管委會推薦或品質保證。</p><a class="link-button" href="https://pse.is/3m2ryk" target="_blank" rel="noopener">查看冷凍披薩與活動 ↗</a></article></section>
-<section class="section"><div class="section-head"><h2>社區分享</h2><p>好人好事、住戶互助與社區活動</p></div><p><a href="community-board.html#thanks-qiuxiang">好人好事｜謝謝秋香委員</a></p><div id="community-story-list" class="guide-grid" aria-live="polite"><div class="important">載入社區分享中……</div></div></section>
+<section class="section" id="share"><div class="section-head"><h2>社區分享</h2><p>好人好事、住戶互助與社區活動</p></div><p><a href="community-board.html#thanks-qiuxiang">好人好事｜謝謝秋香委員</a></p><div id="community-story-list" class="guide-grid" aria-live="polite"><div class="important">載入社區分享中……</div></div></section>
 <section class="section"><div class="section-head"><h2>投稿與刊登說明</h2><p>所有住戶投稿均經管委會確認後刊登</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">✍️</div><h3>住戶投稿推薦</h3><p>投稿分為「附近生活導覽」、「好康好物分享」與「社區分享」。內容先由管委會確認，核准且同意公開後，會依類型顯示在對應區塊。社區故事請先取得當事人同意，勿公開姓名、門牌或不必要個資；聯絡方式僅供管理端確認，不會刊登。</p><a class="link-button" href="https://docs.google.com/forms/d/e/1FAIpQLScJ9cXuARsTEOEU0J8nCtGMz04TzLiSscu-aJFWLsRy2nh32Q/viewform" target="_blank" rel="noopener">填寫住戶投稿表 ↗</a></article>
 <article class="guide-card"><div class="icon">🤝</div><h3>資訊來源與刊登原則</h3><p>每則資訊會清楚標示「住戶合作夥伴提供」，並列出產品資料與提供者；內容供住戶自由參考，不代表管委會推薦或品質保證。是否購買由住戶自行決定，產品問題及訂購請直接洽提供者。</p></article>
@@ -207,4 +221,4 @@ window.handleCommunitySubmissionFeed = function (data) {
   document.head.appendChild(script);
 })();
 </script>
-</body></html>
+<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script></body></html>

@@ -77,28 +77,42 @@ body>main time,body>main .category{color:var(--muted)}
 .album-toolbar{background:var(--paper)!important}
 @media(max-width:760px){.hero,.res-hero{border-radius:22px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 本頁目錄＋回到頂端 */
+.page-toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 4px;padding:2px 2px 6px}
+.page-toc::-webkit-scrollbar{display:none}
+.page-toc b{flex:0 0 auto;align-self:center;font-size:14px;color:var(--muted)}
+.page-toc a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;
+  background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--ink)!important}
+.page-toc a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media(min-width:761px){.page-toc{flex-wrap:wrap}}
+.to-top{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:#fff!important;text-decoration:none;font-size:20px;box-shadow:0 4px 12px rgba(60,40,30,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+section[id]:target .section-head h2,section[id]:target>h2{background:linear-gradient(transparent 60%,#ffe3d3 60%)}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html" aria-current="page">房東</a><a href="governance-guide.html">共治分工</a><a href="citizens-forum.html">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script><main class="wrap">
 
-<header class="res-hero"><div class="res-kicker">浪琴華廈 · 房東出租管理指南</div><h1>從出租準備到退租，<br>交接步驟一次整理</h1><p>依照實際出租流程，協助房東整理房屋資訊、使用契約範本、完成入住交接，並在租期中與退租時做好聯絡和點交。</p><span class="res-badge">房東版 · 初稿，內容可再依社區實況修訂</span></header>
-<section class="section"><div class="section-head"><h2>① 出租前準備</h2><p>先把房屋狀況與出租條件說清楚</p></div><div class="guide-grid">
+<header class="res-hero"><div class="res-kicker">浪琴華廈 · 房東出租管理指南</div><h1>從出租準備到退租，<br>交接步驟一次整理</h1><p>依照實際出租流程，協助房東整理房屋資訊、使用契約範本、完成入住交接，並在租期中與退租時做好聯絡和點交。</p><span class="res-badge">房東版 · 初稿，內容可再依社區實況修訂</span></header><nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#prepare">① 出租前</a><a href="#sign">② 簽約交接</a><a href="#during">③ 租期中</a><a href="#moveout">④ 退租</a></nav>
+<section class="section" id="prepare"><div class="section-head"><h2>① 出租前準備</h2><p>先把房屋狀況與出租條件說清楚</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">🏠</div><h3>確認出租權限與範圍</h3><p>確認自己是所有權人或具有合法出租／轉租權限；寫清楚出租房屋、車位、設備及可使用範圍。若為轉租，先備妥屋主同意等必要文件。</p></article>
 <article class="guide-card"><div class="icon">🧾</div><h3>整理費用與聯絡方式</h3><p>列明租金、押金、管理費、水電瓦斯、網路等費用由誰負擔、如何計算及繳付；提供租期中的聯絡窗口與緊急聯絡方式。</p></article>
 <article class="guide-card"><div class="icon">📸</div><h3>記錄屋況與設備</h3><p>入住前拍照或錄影，列出家具、家電、鑰匙及遙控器；記下水電表度數、既有瑕疵與修繕狀況，作為雙方點交紀錄。</p></article>
 </div></section>
-<section class="section"><div class="section-head"><h2>② 簽約與入住交接</h2><p>契約、屋況和社區操作一起交代</p></div><div class="guide-grid">
+<section class="section" id="sign"><div class="section-head"><h2>② 簽約與入住交接</h2><p>契約、屋況和社區操作一起交代</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">📄</div><h3>使用住宅租賃契約範本</h3><p>可到內政部不動產資訊平台查看並下載「住宅租賃契約書範本」及「住宅租賃定型化契約應記載及不得記載事項」。依實際租賃情況填寫，簽署前讓雙方充分審閱，重要條款有疑問時再向主管機關或專業人士確認。</p><a href="https://pip.moi.gov.tw/Publicize/Info/G1020" target="_blank" rel="noopener">內政部契約書範本專區 ↗</a><a href="https://www.ey.gov.tw/Page/37D1D3EDDE2438F8?K=%E7%A7%9F&M=S&page=1" target="_blank" rel="noopener">行政院定型化契約範本 ↗</a></article>
 <article class="guide-card"><div class="icon">🔑</div><h3>完成入住點交</h3><p>與租客逐項核對屋況、設備、鑰匙、門禁卡與水電表度數，雙方保存照片及點交清單。社區 App、門口機及訪客開門方式，依管委會或設備服務單位提供的流程設定。</p></article>
 <article class="guide-card"><div class="icon">📱</div><h3>讓租客使用自己的帳號</h3><p>協助租客取得社區最新公告與 App 開通資訊。個人帳號、密碼及遠端開門權限應由各自使用者管理；退租時記得依服務流程移除或停用舊權限。</p></article>
 </div><div class="important" style="margin-top:12px"><b>點交時建議留存：</b>租賃契約、房屋與設備清單、屋況照片、水電表度數、鑰匙／門禁物品數量，以及雙方確認紀錄。</div></section>
-<section class="section"><div class="section-head"><h2>③ 租期中管理</h2><p>先確認聯絡窗口，再依契約和社區公告處理</p></div><div class="guide-grid">
+<section class="section" id="during"><div class="section-head"><h2>③ 租期中管理</h2><p>先確認聯絡窗口，再依契約和社區公告處理</p></div><div class="guide-grid">
 <article class="guide-card"><div class="icon">🛠️</div><h3>修繕與設備問題</h3><p>請租客提供位置、狀況和照片，由房東依契約約定確認處理方式；涉及公共設施時，租客可依社區公告聯絡管委會。房東協助轉達即可，不代表管委會作成決議。</p></article>
 <article class="guide-card"><div class="icon">📣</div><h3>轉交社區資訊</h3><p>把有效的社區公告、門禁收件方式、垃圾與公共空間使用資訊交給租客。管理費繳法、訪客開門及緊急設備資訊以社區最新公告與現場標示為準。</p></article>
 <article class="guide-card"><div class="icon">🤝</div><h3>維持清楚溝通</h3><p>房屋內部事項由房東與租客依契約聯繫；公共區域或社區運作事項則透過社區正式窗口反映。涉及鄰居的個人資料或糾紛，避免在群組公開散布。</p></article>
 </div></section>
-<section class="section"><div class="section-head"><h2>④ 退租與交屋</h2><p>依契約約定完成檢查、結算與權限整理</p></div><div class="howto">
+<section class="section" id="moveout"><div class="section-head"><h2>④ 退租與交屋</h2><p>依契約約定完成檢查、結算與權限整理</p></div><div class="howto">
 <div><b>① 約定點交時間</b><span>依契約確認退租日期、交屋時間與房屋清空方式。</span></div><div><b>② 核對屋況設備</b><span>對照入住紀錄與設備清單，拍照記錄現況和水電表度數。</span></div><div><b>③ 清點物品與費用</b><span>收回鑰匙、門禁物品及遙控器；依契約核算租金、帳單與押金。</span></div><div><b>④ 停用舊有權限</b><span>依社區 App、門口機或服務單位流程，移除退租租客的社區使用權限。</span></div>
 </div></section>
 <section class="section"><div class="important"><b>使用提醒：</b>本指南提供出租交接資訊整理，不取代租賃契約或法律意見。契約內容、押金及修繕責任等事項請依現行法令與雙方簽署文件確認；社區未正式確認的流程不視為社區規約。</div></section>
 </main>
-</body></html>
+<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script></body></html>
