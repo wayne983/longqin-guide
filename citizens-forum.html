@@ -92,6 +92,33 @@ body>main time,body>main .category{color:var(--muted)}
   opacity:0;pointer-events:none;transition:opacity .2s}
 .to-top.show{opacity:1;pointer-events:auto}
 section[id]:target .section-head h2,section[id]:target>h2{background:linear-gradient(transparent 60%,#ffe3d3 60%)}
+
+/* 議事廳：決議看板、加入區 */
+.sub-title{font-size:19px;margin:22px 0 10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;counter-reset:s}
+.flow div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;font-size:14px;line-height:1.35}
+.flow b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:var(--peach);color:var(--peach-d)}
+.decision-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line);padding:16px 18px}
+.dcard h3{font-size:19px;margin:8px 0 4px}
+.dcard>p{margin:0;color:var(--muted)}
+.dcard .meta{font-size:14px;color:var(--muted);margin-top:6px}
+.track{display:flex;gap:4px;list-style:none;padding:0;margin:12px 0 6px}
+.track li{flex:1;text-align:center;font-size:11.5px;color:#9a93a3;position:relative;padding-top:14px}
+.track li:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:99px;background:#eee6dc}
+.track li.done:before{background:#9ed7b5}
+.track li.now{color:var(--ink);font-weight:700}
+.track li.now:before{background:var(--peach-d)}
+.dcard details{margin-top:10px;background:var(--soft);border-radius:14px;padding:8px 12px}
+.dcard summary,details.card summary{cursor:pointer;font-weight:700}
+.plain{padding-left:18px;margin:8px 0;color:var(--muted)}
+.plain li+li{margin-top:6px}
+.join-hero{background:linear-gradient(135deg,#dff3e8,#fff2c9);border:4px solid #fff;border-radius:24px;padding:18px 20px;box-shadow:0 6px 18px rgba(160,110,70,.1)}
+.join-hero p{margin:0 0 12px}
+.join-cta{display:flex;flex-wrap:wrap;gap:10px}
+.role-card .eyebrow{margin-bottom:2px}
+.role-card h3{margin:2px 0 6px!important}
+@media(max-width:600px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.role-copy{padding:10px 12px 12px!important}.role-copy h3{font-size:16px!important}.role-copy p{font-size:13.5px!important}.decision-list{grid-template-columns:1fr}.flow{gap:4px}.flow div{font-size:12px;padding:8px 2px}.flow b{width:24px;height:24px}}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="governance-guide.html">共治分工</a><a href="citizens-forum.html" aria-current="page">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script>
 <main class="wrap" id="top">
@@ -103,7 +130,7 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
       <h1>浪琴公民議事廳 1.0</h1>
       <p class="slogan">社區的未來，由我們一起決定。</p>
       <p>看懂社區議題、了解委員分工、參與會前交流，也一起追蹤每一項公開決議的進度。</p>
-      <div class="button-row"><a class="btn" href="#case-ten">看看第十屆改選討論</a><a class="btn secondary" href="#eight-areas">瀏覽八大專區</a></div>
+      <div class="button-row"><a class="btn" href="#decisions">🗳️ 看社區正在決定的事</a><a class="btn secondary" href="#join">👋 我想一起幫忙</a></div>
       <div class="hero-note"><span>免登入瀏覽公開資訊</span><span>討論草案會清楚標示</span><span>個人填答不公開</span></div>
     </div>
     <svg class="community-art" viewBox="0 0 520 310" role="img" aria-label="浪琴社區兩棟大樓，鄰居圍坐交流社區想法的插畫">
@@ -121,95 +148,142 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
     </svg>
   </div>
 </header>
+<nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#decisions">🗳️ 正在決定的事</a><a href="#join">👋 一起加入</a><a href="#voices">💬 說說想法</a><a href="#documents">📄 開會資訊</a><a href="#history">📚 會議紀錄</a></nav>
+
 <section class="section" id="eight-areas" aria-labelledby="areas-title">
-  <div class="section-head"><h2 id="areas-title">八大專區，想看哪裡就從哪裡開始</h2><p>手機也能輕鬆瀏覽</p></div>
-  <nav class="quick-nav" aria-label="議事廳八大專區">
-    <a href="#roles"><b>01</b><span>委員職務與圖文介紹</span></a><a href="#join"><b>02</b><span>委員及志工招募</span></a><a href="#case-ten"><b>03</b><span>議案圖文說明</span></a><a href="#voices"><b>04</b><span>住戶意見交流</span></a>
-    <a href="#survey"><b>05</b><span>會前意願調查</span></a><a href="#documents"><b>06</b><span>通知及會議文件</span></a><a href="#progress"><b>07</b><span>決議執行進度</span></a><a href="#history"><b>08</b><span>歷屆會議紀錄</span></a>
+  <div class="section-head"><h2 id="areas-title">來議事廳可以做什麼？</h2><p>挑一個開始就好</p></div>
+  <nav class="quick-nav" aria-label="議事廳專區">
+    <a href="#decisions"><b>🗳️</b><span>看看社區正在決定什麼</span></a>
+    <a href="#join"><b>👋</b><span>認識委員工作、報名幫忙</span></a>
+    <a href="#voices"><b>💬</b><span>說說你希望改善什麼</span></a>
+    <a href="#documents"><b>📄</b><span>開會通知與文件</span></a>
   </nav>
 </section>
-<section class="section" id="case-ten" aria-labelledby="case-title">
-  <div class="section-head"><h2 id="case-title">03｜議案圖文說明｜第十屆管理委員改選</h2><span class="status">討論中・待正式程序確認</span></div>
-  <p class="intro">這裡先把改選與新一屆共治分工的想法整理成容易閱讀的說明。以下內容是供住戶理解與交流的討論方向，並非已通過的決議，也不取代正式區權會通知、選舉程序或現行規約。</p>
-  <div class="grid">
-    <article class="card"><span class="eyebrow">為什麼要談交接？</span><h3>讓社區工作有人接得上</h3><p>社區沒有專職管理員，行政、財務、修繕與住戶聯繫需要一起分擔。希望有意願的住戶先了解工作，再依正式程序參與改選與交接。</p></article>
-    <article class="card"><span class="eyebrow">共治方向草案</span><h3>七位委員，各自分工、共同討論</h3><p>建議以主任、財務、監察、修繕、環境安全、社區生活及行政資訊等工作方向協作；職稱和職務仍由新任委員依規約與實際需要確認。</p></article>
-    <article class="card"><span class="eyebrow">會議參與草案</span><h3>委員線上開會，住戶可旁聽交流</h3><p>可研議每月固定召開管委會議，並開放住戶線上旁聽；正式委員依規定討論與表決，住戶發言由主持人安排，個資與內部事項另行保護。</p></article>
-    <article class="card"><span class="eyebrow">試行與檢討草案</span><h3>先討論，再決定要不要試辦</h3><p>新任委員可討論試行期間、分工方式與檢討日期。會議頻率、補貼、表決方式及正式權責都須依現行規約、正式決議與適用程序確認。</p></article>
+
+<!-- ===== 正在決定的事 ===== -->
+<section class="section" id="decisions" aria-labelledby="decisions-title">
+  <span id="progress"></span><span id="case-ten"></span>
+  <div class="section-head"><h2 id="decisions-title">🗳️ 社區正在決定的事</h2><p>每件事走到哪一步，大家都看得到</p></div>
+  <div class="flow" aria-label="一件事從提出到完成的五個步驟">
+    <div><b>1</b>提出議題</div><div><b>2</b>收集意見</div><div><b>3</b>開會討論</div><div><b>4</b>表決決定</div><div><b>5</b>執行追蹤</div>
   </div>
-  <div class="callout" style="margin-top:14px"><strong>說明：</strong>此區以協助住戶看懂提案為目的。選舉資格、候選人、時間地點、表決與會議文件，均以正式公告和依法辦理的程序為準。</div>
-<div id="public-proposals"></div>
-</section>
-<section class="section" id="roles" aria-labelledby="roles-title">
-  <div class="section-head"><h2 id="roles-title">01｜七位管理委員職務介紹與圖文 EDM</h2><p>先認識工作內容，再考慮如何參與</p></div>
-  <p class="intro">圖卡呈現建議分工。實際職稱、工作界線及人選，仍由第十屆委員依正式程序討論確認。</p>
-  <div class="role-grid">
-    <article class="card role-card"><img src="committee-edm/chair.webp" alt="主任委員角色介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>主任委員｜召集與協調</h3><p>召集會議、協調工作、對外代表，依委員會決議推進社區事務。</p><a class="role-link" href="committee-edm/chair.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/finance.webp" alt="財務委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>財務委員｜帳務清楚透明</h3><p>整理收支、憑證、銀行作業與財務報表，保留可查核紀錄。</p><a class="role-link" href="committee-edm/finance.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/audit.webp" alt="監察委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>監察委員｜協助核對把關</h3><p>核對帳務、合約、會議決議與執行情形，提出查核意見。</p><a class="role-link" href="committee-edm/audit.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/maintenance.webp" alt="設備修繕委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>設備修繕委員｜追蹤修繕</h3><p>協助設備巡查、廠商聯絡、估價資料整理與施工進度追蹤。</p><a class="role-link" href="committee-edm/maintenance.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/environment.webp" alt="環境安全委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>環境安全委員｜關心公共空間</h3><p>協助環境巡視、垃圾與公共區域事項回報，整理安全改善需求。</p><a class="role-link" href="committee-edm/environment.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/community-life.webp" alt="社區生活委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>社區生活委員｜促進鄰里交流</h3><p>協助住戶交流、社區活動與志工安排，讓參與方式更友善。</p><a class="role-link" href="committee-edm/community-life.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
-    <article class="card role-card"><img src="committee-edm/digital.webp" alt="行政資訊委員職務介紹圖卡" loading="lazy" decoding="async"><div class="role-copy"><h3>行政資訊委員｜資料好找好交接</h3><p>協助公告、表單、會議紀錄與電子檔案整理，讓資訊容易接續。</p><a class="role-link" href="committee-edm/digital.webp" target="_blank" rel="noopener">開啟完整圖卡</a></div></article>
+  <p class="intro" style="margin-top:12px">還在討論的事會標示「草案」，不會寫成已經決定。每一件都可以按「我有意見」告訴管委會。</p>
+
+  <h3 class="sub-title">⏳ 討論中</h3>
+  <div class="decision-list" id="public-proposals">
+    <article class="dcard" data-step="3">
+      <span class="status pending">待正式程序</span>
+      <h3>第十屆管委會改選與新舊交接</h3>
+      <p>正式通知與交接資料確認後更新。</p>
+      <details><summary>這次改選在討論什麼？</summary>
+        <ul class="plain">
+          <li><b>為什麼要談交接：</b>社區沒有專職管理員，行政、財務、修繕與住戶聯繫需要大家一起分擔，希望有意願的住戶先了解工作，再依正式程序參與改選與交接。</li>
+          <li><b>七位委員各自分工、共同討論：</b>建議以主任、財務、監察、設備修繕、環境安全、社區生活及行政資訊等方向協作；職稱和職務仍由新任委員依規約確認。</li>
+          <li><b>試行與檢討：</b>新任委員可討論試行期間、分工方式與檢討日期；會議頻率、補貼、表決方式及正式權責，都須依現行規約與正式決議確認。</li>
+        </ul>
+        <p class="small">選舉資格、候選人、時間地點、表決與會議文件，均以正式公告和依法辦理的程序為準。</p>
+      </details>
+      <a class="role-link" href="#voices">我有意見 →</a>
+    </article>
+    <article class="dcard" data-step="3">
+      <span class="status pending">待新任委員討論</span>
+      <h3>七位委員怎麼分工</h3>
+      <p>由新任委員依實際人選與工作量討論。想先知道每個職務做什麼，可以看下面的委員圖卡。</p>
+      <a class="role-link" href="#roles">看委員圖卡 →</a>
+    </article>
+    <article class="dcard" data-step="2">
+      <span class="status pending">討論草案</span>
+      <h3>委員線上開會，住戶可以旁聽</h3>
+      <p>研議每月固定召開管委會議，並開放住戶線上旁聽；委員依規定討論與表決，住戶發言由主持人安排。會議平台、發言方式與資訊保護規範待確認。</p>
+      <a class="role-link" href="#voices">我有意見 →</a>
+    </article>
+  </div>
+
+  <h3 class="sub-title">✅ 已經決定</h3>
+  <div class="decision-list" id="public-progress">
+    <div class="placeholder">目前還沒有公開的正式決議。決議通過後，會在這裡寫出：決定了什麼、誰負責、什麼時候完成。</div>
   </div>
 </section>
+
+<!-- ===== 一起加入 ===== -->
 <section class="section" id="join" aria-labelledby="join-title">
-  <div class="section-head"><h2 id="join-title">02｜委員及志工招募</h2><p>依時間、能力與意願參加</p></div>
-  <div class="grid">
-    <article class="card"><span class="eyebrow">委員工作</span><h3>想先了解職務，再決定是否參選</h3><p>歡迎想認識主任、財務、監察、修繕、環境安全、社區生活或行政資訊工作的住戶，先表達了解意願。實際參選須依正式選舉公告和規定辦理。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc1VV5f9IIKmyqd7l4S7uIYNeEgxvKPhAvpW9YXjykr27vmPw/viewform" target="_blank" rel="noopener noreferrer">填寫委員參與意願</a></article>
-    <article class="card"><span class="eyebrow">志工協助</span><h3>不一定要當委員，也能幫一小段</h3><p>可依個人狀況協助文件整理、環境回報、活動、長輩數位協助或新住戶資訊。志工參與採自願方式，工作內容與時間會先說清楚。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScYBZBd2A7yiHFjU8mUeWDO8KnTgQqU6TshBjkj202GyYeynQ/viewform" target="_blank" rel="noopener noreferrer">填寫志工協助意願</a></article>
+  <div class="section-head"><h2 id="join-title">👋 一起加入，讓社區更好</h2><p>不用一次做全部，每個人幫一點就很夠</p></div>
+  <div class="join-hero">
+    <p>浪琴華廈目前<b>沒有專職管理員</b>，社區的大小事靠住戶一起分擔。先看看每個委員在做什麼，找到適合自己的位置；不當委員，也可以當志工幫一小段。</p>
+    <div class="join-cta">
+      <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSc1VV5f9IIKmyqd7l4S7uIYNeEgxvKPhAvpW9YXjykr27vmPw/viewform" target="_blank" rel="noopener noreferrer">🙋 我想了解委員工作</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScYBZBd2A7yiHFjU8mUeWDO8KnTgQqU6TshBjkj202GyYeynQ/viewform" target="_blank" rel="noopener noreferrer">🤝 我想當志工</a>
+    </div>
+  </div>
+
+  <h3 class="sub-title" id="roles">七位委員，各做什麼？</h3>
+  <p class="small" style="margin:0 0 10px">點圖卡可以看大圖。這是建議分工，實際職稱與人選由第十屆委員依正式程序確認。</p>
+  <div class="role-grid">
+    <article class="card role-card"><a href="committee-edm/chair.webp" target="_blank" rel="noopener"><img src="committee-edm/chair.webp" alt="主任委員角色介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">召集與協調</span><h3>主任委員</h3><p>召集會議、協調工作、對外代表，依委員會決議推進社區事務。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/finance.webp" target="_blank" rel="noopener"><img src="committee-edm/finance.webp" alt="財務委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">帳務清楚透明</span><h3>財務委員</h3><p>整理收支、憑證、銀行作業與財務報表，保留可查核的紀錄。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/audit.webp" target="_blank" rel="noopener"><img src="committee-edm/audit.webp" alt="監察委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">協助核對把關</span><h3>監察委員</h3><p>核對帳務、合約、會議決議與執行情形，提出查核意見。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/maintenance.webp" target="_blank" rel="noopener"><img src="committee-edm/maintenance.webp" alt="設備修繕委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">追蹤修繕</span><h3>設備修繕委員</h3><p>協助設備巡查、聯絡廠商、整理估價資料，追蹤施工進度。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/environment.webp" target="_blank" rel="noopener"><img src="committee-edm/environment.webp" alt="環境安全委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">關心公共空間</span><h3>環境安全委員</h3><p>協助環境巡視、回報垃圾與公共區域問題，整理安全改善需求。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/community-life.webp" target="_blank" rel="noopener"><img src="committee-edm/community-life.webp" alt="社區生活委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">促進鄰里交流</span><h3>社區生活委員</h3><p>協助住戶交流、社區活動與志工安排，讓大家更容易參與。</p></div></article>
+    <article class="card role-card"><a href="committee-edm/digital.webp" target="_blank" rel="noopener"><img src="committee-edm/digital.webp" alt="行政資訊委員職務介紹圖卡" loading="lazy" decoding="async"></a><div class="role-copy"><span class="eyebrow">資料好找好交接</span><h3>行政資訊委員</h3><p>協助公告、表單、會議紀錄與電子檔案整理，讓資訊好找、好交接。</p></div></article>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <article class="card"><span class="eyebrow">委員工作</span><h3>想先了解，再決定要不要參選</h3><p>對哪個職務有興趣，都可以先填表表達「想了解」，不代表一定要參選。實際參選依正式選舉公告和規定辦理。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc1VV5f9IIKmyqd7l4S7uIYNeEgxvKPhAvpW9YXjykr27vmPw/viewform" target="_blank" rel="noopener noreferrer">填寫委員參與意願</a></article>
+    <article class="card"><span class="eyebrow">志工協助</span><h3>不當委員，也能幫一小段</h3><p>依自己的時間自願參加，工作內容與時間會先說清楚。可以幫忙的事例如：</p><div class="pill-row"><span class="pill">文件整理</span><span class="pill">環境回報</span><span class="pill">社區活動</span><span class="pill">長輩數位協助</span><span class="pill">新住戶資訊</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScYBZBd2A7yiHFjU8mUeWDO8KnTgQqU6TshBjkj202GyYeynQ/viewform" target="_blank" rel="noopener noreferrer">填寫志工協助意願</a></article>
   </div>
 </section>
+
+<!-- ===== 說說想法 ===== -->
 <section class="section" id="voices" aria-labelledby="voices-title">
-  <div class="section-head"><h2 id="voices-title">04｜住戶意見交流</h2><p>提出想法，先由管委會整理確認</p></div>
+  <div class="section-head"><h2 id="voices-title">💬 說說你的想法</h2><p>管委會整理確認後，才會公開摘要</p></div>
   <div class="grid">
-    <article class="card"><span class="eyebrow">住戶提案</span><h3>你希望社區先改善什麼？</h3><p>可描述遇到的問題與建議方向。管理端確認後，適合公開的議題摘要才會上架；住戶姓名、門牌與聯絡資料不會放在公開頁面。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdnOMJSPVNaUBT2p1bXKhnz8j4O-cwKkLQaJEaWC02V76Hhjg/viewform" target="_blank" rel="noopener noreferrer">提交住戶提案</a></article>
-    <article class="card"><span class="eyebrow">交流原則</span><h3>聚焦事情，也照顧彼此</h3><p>請勿在投稿內容填入他人姓名、門牌、電話或未經同意的個人經歷。公開內容採議題摘要，避免將個別住戶意見誤認為全體共識。</p><div class="pill-row"><span class="pill">先傾聽</span><span class="pill">保護個資</span><span class="pill">核准後公開</span></div></article>
+    <article class="card"><span class="eyebrow">住戶提案</span><h3>你希望社區先改善什麼？</h3><p>寫下遇到的問題和建議方向就好。你的姓名、門牌與聯絡資料不會出現在公開頁面。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdnOMJSPVNaUBT2p1bXKhnz8j4O-cwKkLQaJEaWC02V76Hhjg/viewform" target="_blank" rel="noopener noreferrer">提交住戶提案</a></article>
+    <article class="card"><span class="eyebrow">對議題有意見</span><h3>對正在決定的事有想法？</h3><p>不論贊成、反對或有疑問，都歡迎留下意見，協助委員討論時參考。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9cMhfvpmZVNtLE9LA4IdELCDgjf29M6oNvGTmUHDlnItfbA/viewform" target="_blank" rel="noopener noreferrer">提供住戶意見</a></article>
   </div>
-  <div class="card" style="margin-top:12px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9cMhfvpmZVNtLE9LA4IdELCDgjf29M6oNvGTmUHDlnItfbA/viewform" target="_blank" rel="noopener noreferrer">提供住戶意見</a><h3>住戶意見公開摘要</h3><p>只有經確認可公開的議題摘要會出現在此處；個別住戶身分與原始填答不公開。</p><div class="doc-list" id="approved-opinions"><div class="placeholder">目前沒有核准公開的住戶意見</div></div></div>
+  <div class="callout privacy" style="margin-top:12px"><strong>交流小約定：</strong>聚焦事情、也照顧彼此。請不要填入他人姓名、門牌、電話或未經同意的個人經歷；公開內容只放議題摘要，個別意見不代表全體共識。</div>
+  <h3 class="sub-title">住戶意見公開摘要</h3>
+  <div class="doc-list" id="approved-opinions"><div class="placeholder">目前沒有核准公開的住戶意見</div></div>
 </section>
-<section class="section" id="survey" aria-labelledby="survey-title">
-  <div class="section-head"><h2 id="survey-title">05｜會前意願調查</h2><p>協助安排議程、理解住戶關注方向</p></div>
-  <div class="privacy-box"><h3>重要提醒：這不是正式區權會表決</h3><p>會前調查只用來蒐集關注議題與意願，沒有正式區權會表決效力，不會替代出席、委託、資格確認或正式投票。</p><p style="margin-top:8px"><strong>個人資料與個別填答紀錄不公開。</strong>只供經授權的管委會人員作議程準備和必要聯繫，不會出現在公開議事廳。</p></div>
-  <div class="card" style="margin-top:12px"><h3>第十屆改選與共治方向調查</h3><p>歡迎先說說您想了解的議題，協助管委會安排會前說明。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScQfgO41hdmI20NqTsYtQCDw8nR5x2eC7opoL4zdLskIXuf3A/viewform" target="_blank" rel="noopener noreferrer">填寫會前意願調查</a></div><div class="card" style="margin-top:12px"><h3>區權會出席意願回報</h3><p>供會前估算人數。正式簽到與委託依會議通知辦理。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-HYBW7E9RLeio1J_ZYbs9HEjlJ6tMDFOHpFiLuWvjiqtVaA/viewform" target="_blank" rel="noopener noreferrer">回報出席意願</a></div>
-</section>
+
+<!-- ===== 開會資訊 ===== -->
 <section class="section" id="documents" aria-labelledby="documents-title">
-  <div class="section-head"><h2 id="documents-title">06｜區權會通知及會議文件</h2><p>正式通知以社區公告與法定程序為準</p></div>
-  <p class="intro">本區只放管委會確認可公開的正式通知、議程與附件。未核准公開或含住戶個資的檔案不會上架。</p>
+  <span id="survey"></span>
+  <div class="section-head"><h2 id="documents-title">📄 開會資訊</h2><p>正式通知以社區公告與法定程序為準</p></div>
   <div class="doc-list" id="public-notices">
     <article class="doc-row"><div><h3>第十屆管理委員改選正式通知</h3><p>日期、時間、地點、候選與出席資訊請以正式公告為準。</p></div><span class="status pending">待正式公告</span></article>
-    <article class="doc-row"><div><h3>會議議程與議案資料</h3><p>經確認並核准公開後，提供住戶事先閱讀。</p></div><span class="status pending">待整理上架</span></article>
+    <article class="doc-row"><div><h3>會議議程與議案資料</h3><p>確認並核准公開後，提供住戶事先閱讀。</p></div><span class="status pending">待整理上架</span></article>
     <article class="doc-row"><div><h3>本次會議委託書及其他附件</h3><p>依本次正式會議通知提供適用版本。</p></div><span class="status pending">待正式文件</span></article>
   </div>
-  <article class="card" id="official-signin" style="margin-top:12px">
-    <h3>臺南市政府區權會簽到簿</h3>
-    <p>下載空白的「區分所有權人會議出席人員名冊（簽到簿）」。PDF 內附填寫規範。換屆或準備報備時，可從工務局表格總覽確認最新版本和其他附件。</p>
-    <p><a class="btn" href="https://w3fs.tainan.gov.tw/Download.ashx?n=MDQu5Y2A5YiG5omA5pyJ5qyK5Lq65pyD6K2w5Ye65bit5Lq65ZOh5ZCN5YaK77yI57C95Yiw57C%2F77yJLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvMTU4L3JlbGZpbGUvMC8xNjUxOC9mY2UyZGUxMC1lNDExLTRmY2YtOTU0MC1mNjljNzIyMDExYTIucGRm#page=1">開啟官方簽到簿 PDF</a> <a class="btn" href="https://publicworks.tainan.gov.tw/cl.aspx?n=16514">工務局報備表格總覽</a></p>
-    <p>已填寫的名冊、簽名及委託書由管委會保管與交接。</p>
-  </article>
-</section>
-<section class="section" id="progress" aria-labelledby="progress-title">
-  <div class="section-head"><h2 id="progress-title">07｜決議執行進度追蹤</h2><p>決議、主責、期限與進度透明可查</p></div>
-  <div class="process" aria-label="進度追蹤流程"><span>提案整理</span><span class="connector" aria-hidden="true">•</span><span>正式討論</span><span class="connector" aria-hidden="true">•</span><span>依法決議</span><span class="connector" aria-hidden="true">•</span><span>分工執行</span><span class="connector" aria-hidden="true">•</span><span>公開進度</span></div>
-  <p class="intro" style="margin-top:12px">尚未經正式程序作成的事項會標示「討論草案」，不會寫成已決議。</p>
-  <div class="progress-list" id="public-progress">
-    <article class="card progress-row"><div><h3>第十屆改選及新舊交接</h3><p>正式通知與交接資料確認後更新。</p></div><span class="status pending">待正式程序</span></article>
-    <article class="card progress-row"><div><h3>七位委員分工方式</h3><p>由新任委員依實際人選與工作量討論。</p></div><span class="status pending">待新任委員討論</span></article>
-    <article class="card progress-row"><div><h3>線上會議與住戶旁聽方式</h3><p>會議平台、發言方式與資訊保護規範待確認。</p></div><span class="status pending">討論草案</span></article>
+  <h3 class="sub-title">開會前，幫我們一個忙</h3>
+  <div class="grid">
+    <div class="card"><h3>想了解哪些議題？</h3><p>先說說你想聽哪些說明，協助管委會安排會前說明。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScQfgO41hdmI20NqTsYtQCDw8nR5x2eC7opoL4zdLskIXuf3A/viewform" target="_blank" rel="noopener noreferrer">填寫會前意願調查</a></div>
+    <div class="card"><h3>會不會出席區權會？</h3><p>先回報，方便估算人數。正式簽到與委託依會議通知辦理。</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-HYBW7E9RLeio1J_ZYbs9HEjlJ6tMDFOHpFiLuWvjiqtVaA/viewform" target="_blank" rel="noopener noreferrer">回報出席意願</a></div>
   </div>
+  <p class="small" style="margin-top:10px">⚠️ 會前調查不是正式表決，不會取代出席、委託或正式投票；個人資料與個別填答不公開，只供經授權的管委會人員準備議程。</p>
+  <details class="card" id="official-signin" style="margin-top:12px"><summary><b>委員專用：臺南市政府區權會簽到簿</b></summary>
+    <p>下載空白的「區分所有權人會議出席人員名冊（簽到簿）」，PDF 內附填寫規範。換屆或準備報備時，可從工務局表格總覽確認最新版本和其他附件。已填寫的名冊、簽名及委託書由管委會保管與交接。</p>
+    <p><a class="btn" href="https://w3fs.tainan.gov.tw/Download.ashx?n=MDQu5Y2A5YiG5omA5pyJ5qyK5Lq65pyD6K2w5Ye65bit5Lq65ZOh5ZCN5YaK77yI57C95Yiw57C%2F77yJLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvMTU4L3JlbGZpbGUvMC8xNjUxOC9mY2UyZGUxMC1lNDExLTRmY2YtOTU0MC1mNjljNzIyMDExYTIucGRm#page=1">開啟官方簽到簿 PDF</a> <a class="btn" href="https://publicworks.tainan.gov.tw/cl.aspx?n=16514">工務局報備表格總覽</a></p>
+  </details>
 </section>
+
+<!-- ===== 會議紀錄 ===== -->
 <section class="section" id="history" aria-labelledby="history-title">
-  <div class="section-head"><h2 id="history-title">08｜歷屆會議紀錄</h2><p>累積社區共同決定的過程</p></div>
+  <div class="section-head"><h2 id="history-title">📚 會議紀錄</h2><p>累積社區一起做決定的過程</p></div>
   <div class="doc-list" id="public-minutes">
     <article class="doc-row"><div><h3>歷屆區分所有權人會議紀錄</h3><p>整理並核准公開後，依年度與會議日期排列。</p></div><span class="status pending">待整理上架</span></article>
     <article class="doc-row"><div><h3>管理委員會議公開摘要</h3><p>公開不涉及個資、住戶糾紛、門禁安全及其他內部事項的摘要。</p></div><span class="status pending">待建立公開版</span></article>
   </div>
-  <div class="callout privacy" style="margin-top:12px"><strong>隱私原則：</strong>僅刊登核准公開的版本；住戶姓名、聯絡方式、個別欠費、私人糾紛與其他不宜公開內容均不放在網站。</div>
+  <div class="callout privacy" style="margin-top:12px"><strong>隱私原則：</strong>只刊登核准公開的版本；住戶姓名、聯絡方式、個別欠費、私人糾紛與其他不宜公開的內容，都不會放在網站上。</div>
 </section>
+
 <section class="section" aria-labelledby="integration-title">
-  <div class="section-head"><h2 id="integration-title">表單與資料更新方式</h2><p>從住戶填寫到公開上架</p></div>
-  <div class="card"><div class="steps"><div class="step"><b>住戶填寫表單</b><p>提案、交流、招募或會前意願。</p></div><div class="step"><b>管委會在私有表單回覆中審核</b><p>個資與原始填答留在管理端。</p></div><div class="step"><b>核准後整理公開欄位</b><p>只把同意公開、已審核的內容放進公開試算表。</p></div><div class="step"><b>網站讀取公開資料</b><p>議案與進度更新後自動顯示。</p></div></div><p class="small" style="margin:13px 0 0">公開頁面只連接核准公開的資料來源；不會把私有回覆試算表或個別調查答案嵌入網站。</p></div>
+  <details class="card"><summary><b id="integration-title">網站上的資料怎麼來的？</b></summary>
+    <div class="steps" style="margin-top:12px"><div class="step"><b>住戶填寫表單</b><p>提案、意見、招募或會前調查。</p></div><div class="step"><b>管委會審核</b><p>個資與原始填答留在管理端。</p></div><div class="step"><b>整理可公開的內容</b><p>只把審核過、可公開的內容放進公開試算表。</p></div><div class="step"><b>網站自動顯示</b><p>議案與進度更新後，這頁會自動出現。</p></div></div>
+    <p class="small" style="margin:13px 0 0">公開頁面只連接核准公開的資料；私有回覆試算表與個別調查答案不會放進網站。</p>
+  </details>
 </section>
+
 <footer>浪琴公民議事廳 1.0｜社區的未來，由我們一起決定。<br>本網站提供社區資訊與討論參考，正式通知、表決及決議依現行規約與正式程序辦理。<br><a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">回到頁首</a></footer>
 </main>
 <script>
@@ -220,6 +294,25 @@ const publicSections = new Map([
   ['會議通知', 'public-notices'],
   ['會議紀錄', 'public-minutes']
 ]);
+
+const forumSteps=['提出議題','收集意見','開會討論','表決決定','執行追蹤'];
+function forumStepOf(status, kind){
+  const s=String(status||'');
+  if(/完成|結案/.test(s)) return 6;
+  if(/執行|進行|追蹤/.test(s)) return 5;
+  if(/決議|通過|表決/.test(s)) return kind==='正式決議'?5:4;
+  if(/開會|待正式|待新任|會議/.test(s)) return 3;
+  if(/意見|草案|徵詢|調查/.test(s)) return 2;
+  if(/提出|收件|整理/.test(s)) return 1;
+  return kind==='正式決議'?5:2;
+}
+function forumTrack(card, step){
+  const ol=document.createElement('ol'); ol.className='track';
+  forumSteps.forEach((name,i)=>{const li=document.createElement('li'); li.textContent=name;
+    if(i+1<step) li.className='done'; else if(i+1===step) li.className='now'; ol.append(li);});
+  const before=card.querySelector('details, a.role-link'); card.insertBefore(ol, before||null);
+}
+
 function forumText(parent, tag, value, className) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -234,21 +327,28 @@ function forumPublicRecords(response) {
       cells.map(cell => cell?.f ?? cell?.v ?? '');
     const section = document.getElementById(publicSections.get(kind));
     if (!section || !id || !title) continue;
-    if (kind === '意見摘要' && !section.dataset.loaded) section.replaceChildren();
+    if ((kind === '意見摘要' || kind === '正式決議') && !section.dataset.loaded) section.replaceChildren();
     section.dataset.loaded = 'true';
-    const article = forumText(section, 'article', '', 'card');
+    const isDecision = kind === '議案' || kind === '正式決議';
+    const article = forumText(section, 'article', '', isDecision ? 'dcard' : 'card');
+    if (isDecision) forumText(article, 'span', status || (kind === '正式決議' ? '已決議' : '討論中'), 'status pending');
     forumText(article, 'h3', title);
     forumText(article, 'p', summary);
-    forumText(article, 'p', [status || '已核准公開', date, owner, deadline && '期限 ' + deadline].filter(Boolean).join('・'), 'small');
+    const meta = isDecision
+      ? [date && '日期 ' + date, owner && '負責 ' + owner, deadline && '期限 ' + deadline].filter(Boolean).join('・')
+      : [status || '已核准公開', date, owner, deadline && '期限 ' + deadline].filter(Boolean).join('・');
+    if (meta) forumText(article, 'p', meta, isDecision ? 'meta' : 'small');
     if (typeof address === 'string' && address.startsWith('https://')) {
       const link = forumText(article, 'a', '查看公開文件', 'role-link');
-      link.href = address;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      link.href = address; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    }
+    if (isDecision) {
+      forumTrack(article, forumStepOf(status, kind));
+      if (kind === '議案') { const a = forumText(article, 'a', '我有意見 →', 'role-link'); a.href = '#voices'; }
     }
   }
 }
 </script>
 <script async src="https://docs.google.com/spreadsheets/d/1A5_I5anrYJi00FYgRO-DVrBvQ37HxD2IleLM1SxKNmc/gviz/tq?gid=0&amp;headers=1&amp;tqx=out%3Ajson%3BresponseHandler%3AforumPublicRecords"></script>
-<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script></body>
+<a class="to-top" href="#top" aria-label="回到頂端">↑</a><script>(function(){var b=document.querySelector('.to-top');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script><script>document.querySelectorAll('.dcard[data-step]').forEach(c=>forumTrack(c,+c.dataset.step));</script></body>
 </html>
