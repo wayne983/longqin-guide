@@ -152,6 +152,22 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
 .notice{background:var(--butter);border-radius:18px;padding:12px 15px;font-size:15px;margin:10px 0}
 #community-award .two{margin:12px 0}
 @media(max-width:760px){.scenarios{grid-template-columns:repeat(2,1fr)}.gov-roles{grid-template-columns:repeat(2,1fr)}.two,.authority{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+
+.topics{margin-top:6px}
+.topic{background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:0 3px 0 var(--line);margin-bottom:10px;overflow:hidden}
+.topic summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:after{content:"＋";margin-left:auto;font-size:20px;color:var(--peach-d);flex:0 0 auto}
+.topic[open] summary:after{content:"－"}
+.topic summary b{display:block;font-size:16.5px;line-height:1.4}
+.topic summary small{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tn{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--peach);color:var(--peach-d)}
+.topic:nth-of-type(7n+2) .tn{background:var(--butter);color:#a87908}.topic:nth-of-type(7n+3) .tn{background:var(--mint);color:#2f8a5c}
+.topic:nth-of-type(7n+4) .tn{background:var(--lilac);color:#6a51b8}.topic:nth-of-type(7n+5) .tn{background:var(--sky);color:#3a6fb0}
+.tbody{padding:0 16px 14px;border-top:2px dashed var(--line)}
+.tbody>p{margin:6px 0;color:var(--muted)}
+.tlabel{font-weight:700;color:var(--ink)!important;margin-top:12px!important}
+.tbody .status{margin-left:6px;font-size:12.5px}
 </style></head>
 <body><div class="cute-top"><div class="cute-top-in"><a class="cute-brand" href="index.html">🏡 浪琴華廈</a><div class="cute-nav" role="navigation" aria-label="指南選單"><a href="index.html">首頁</a><a href="new-resident-guide.html">新住戶</a><a href="landlord-guide.html">房東</a><a href="citizens-forum.html" aria-current="page">議事廳</a><a href="community-board.html">公布欄</a></div></div></div><script>(function(){var n=document.querySelector('.cute-nav'),a=n&&n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script>
 <main class="wrap" id="top">
@@ -181,7 +197,7 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
     </svg>
   </div>
 </header>
-<nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#decisions">🗳️ 正在決定的事</a><a href="#help">🧭 遇到事情找誰</a><a href="#join">👋 一起加入</a><a href="#voices">💬 說說想法</a><a href="#documents">📄 開會資訊</a><a href="#history">📚 會議紀錄</a></nav>
+<nav class="page-toc" aria-label="本頁目錄"><b>跳到：</b><a href="#decisions">🗳️ 正在決定的事</a><a href="#topics">📋 7 個議題</a><a href="#help">🧭 遇到事情找誰</a><a href="#join">👋 一起加入</a><a href="#voices">💬 說說想法</a><a href="#documents">📄 開會資訊</a><a href="#history">📚 會議紀錄</a></nav>
 
 <section class="section" id="eight-areas" aria-labelledby="areas-title">
   <div class="section-head"><h2 id="areas-title">來議事廳可以做什麼？</h2><p>挑一個開始就好</p></div>
@@ -217,7 +233,7 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
         </ul>
         <p class="small">選舉資格、候選人、時間地點、表決與會議文件，均以正式公告和依法辦理的程序為準。</p>
       </details>
-      <a class="role-link" href="#voices">我有意見 →</a>
+      <a class="role-link" href="#topics">看 7 個討論議題 ↓</a>　<a class="role-link" href="#voices">我有意見 →</a>
     </article>
     <article class="dcard" data-step="3">
       <span class="status pending">待新任委員討論</span>
@@ -231,6 +247,76 @@ section[id]:target .section-head h2,section[id]:target>h2{background:linear-grad
       <p>研議每月固定召開管委會議，並開放住戶線上旁聽；委員依規定討論與表決，住戶發言由主持人安排。會議平台、發言方式與資訊保護規範待確認。</p>
       <a class="role-link" href="#voices">我有意見 →</a>
     </article>
+  </div>
+
+
+  <div class="topics" id="topics">
+    <h3 class="sub-title">📋 改選前，想請大家一起想的 7 件事</h3>
+    <p class="small" style="margin:0 0 10px">每一題都會先整理資料讓大家知道，再請大家提供想法。點開題目就能看內容；有想法隨時可以按「我有意見」。會前意見只供討論參考，正式表決依會議程序辦理。</p>
+
+    <details class="topic"><summary><span class="tn">1</span><span><b>七人共治與委員分工</b><small>每個委員平常要做什麼？人不夠怎麼辦？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>把主委、行政資訊、監察、財務、設備修繕、環境安全、社區生活七個角色的工作列出來，說明每個職位平常要做什麼。<a href="#roles">看委員圖卡 →</a></p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>哪些工作可以合併，或由住戶協助？</li><li>如果招募人數不足，最少要分出去的是哪些事？例如財務委員的資料整理，可以請熟悉電腦的住戶幫忙。</li></ul>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">2</span><span><b>管委會怎麼做決定</b><small>哪些事要先討論？急件誰先處理？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>管委會希望把事情帶到會議上共同討論、表決並留下紀錄，讓承辦委員做事有依據，也讓住戶知道每件事是怎麼定案的。</p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>哪些日常小事可以由承辦委員直接處理？</li><li>哪些支出要先經過討論？</li><li>遇到漏水、設備故障等急件，誰先聯絡廠商？事後怎麼向大家回報？</li></ul>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">3</span><span><b>沒有管理員，日常工作誰來做</b><small>清潔、巡查、公告……哪些靠志工？哪些要請人？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>把樓梯與中庭清潔、電梯與公設巡查、陪同廠商、張貼公告、處理住戶通報等工作列出來，說明目前實際由誰處理。</p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>哪些適合住戶順手幫忙？哪些可以由志工輪值？哪些需要固定請人？</li><li>特別是樓梯清潔：志工休養或退出時，要怎麼接續？</li></ul>
+        <a class="role-link" href="#join">我想當志工 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">4</span><span><b>管理費、固定支出與修繕優先順序</b><small>錢要先花在哪裡？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>用一頁列出最近一期的實收管理費、保全及其他固定支出、帳戶餘額、已承諾的款項，以及已知待辦的修繕。<span class="status pending">資料整理中</span></p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>希望優先把錢花在清潔、日常維護，還是存起來準備較大的修繕？</li><li>如果固定清潔改成外包，每月要多花多少？大家能接受怎樣的清潔頻率？</li></ul>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">5</span><span><b>公共空間與住戶反映的處理方式</b><small>堆物、停車、噪音……要怎麼通報、怎麼回覆？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>整理反覆出現的問題，例如樓梯間堆物、防火門沒關、汽機車與腳踏車停放、頂樓使用、施工公告、訪客與噪音。</p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>先挑最常發生或最急的兩三項來討論。</li><li>住戶怎麼通報？委員怎麼查明與回覆？哪些事要另外提到會議討論？</li></ul>
+        <p class="small">說明會用情境舉例，不針對個別住戶。</p>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">6</span><span><b>資訊公開與住戶參與</b><small>公告、LINE、App、議事廳各放什麼？長輩怎麼看得到？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>說清楚紙本公告、LINE、中保好生活 App 和公民議事廳各自放什麼。議事廳會放議案說明、開會文件、決議與進度，讓大家有地方回頭查。</p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>誰負責更新這些資訊？</li><li>不常用網路的長輩，要怎麼取得資訊、表達意見？</li></ul>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
+
+    <details class="topic"><summary><span class="tn">7</span><span><b>交接清單與前任協助</b><small>新委員上任第一個月要先掌握什麼？</small></span></summary>
+      <div class="tbody">
+        <p class="tlabel">📢 先讓大家知道</p>
+        <p>列出要交接的項目：帳務、合約、廠商聯絡方式、鑰匙、系統權限、會議紀錄、安檢文件和還沒結案的事情。現任主委也會說明願意陪伴交接的範圍。</p>
+        <p class="tlabel">💬 請大家一起想</p>
+        <ul class="plain"><li>新任委員上任後，第一個月要先掌握什麼？哪些事情有期限？</li><li>前任委員什麼時候陪同介紹廠商、說明系統？之後由哪位新任委員接手？</li></ul>
+        <a class="role-link" href="#voices">我有意見 →</a>
+      </div></details>
   </div>
 
   <h3 class="sub-title">✅ 已經決定</h3>
